@@ -1,0 +1,165 @@
+# Bilingual Project Plan / برنامهٔ دوزبانهٔ پروژه
+
+## Simplicity / سادگی
+
+**English:** For simplicity, the phases were reduced from 14 to 8, and items outside your list (search, Projects, contact form, CMS, analytics, TOC, code-copy button, previous/next post) were removed for now. Each can be added later.
+
+**فارسی:** برای سادگی، مراحل از ۱۴ به ۸ رسید و چیزهای خارج از لیست تو (جستجو، Projects، فرم تماس، CMS، آمار، TOC، دکمهٔ کپی کد، مقالهٔ قبلی/بعدی) فعلاً حذف شد. هر کدام را بعداً می‌شود اضافه کرد.
+
+---
+
+## Principles / اصول
+
+**English:**
+
+- Minimal/zen (inspired by apple.com): whitespace, clean typography, one accent color, low motion.
+- Pure Hugo without a starter theme, Tailwind for styling, JavaScript only for the mobile menu and theme button.
+- UI is English and LTR only; posts can be Persian, English, or both.
+- Posts are Markdown files in Git, hosted on GitHub Pages.
+
+**فارسی:**
+
+- مینیمال/زن (الهام از apple.com): فضای خالی، تایپوگرافی تمیز، یک رنگ تأکید، حرکت کم.
+- Hugo خالص بدون قالب آماده، Tailwind برای استایل، جاوااسکریپت فقط برای منوی موبایل و دکمهٔ تم.
+- رابط فقط انگلیسی و LTR؛ فقط مقاله‌ها فارسی، انگلیسی یا هر دو.
+- مقاله‌ها فایل Markdown در Git، میزبانی روی GitHub Pages.
+
+---
+
+## Pages / صفحه‌ها
+
+| Address / آدرس           | Page (English)                                 | صفحه (فارسی)                                            |
+| ------------------------ | ---------------------------------------------- | ------------------------------------------------------- |
+| `/`                      | Home: short intro, recent posts, current book  | Home: معرفی کوتاه، چند مقالهٔ اخیر، کتابِ در حال خواندن |
+| `/posts/`                | All published posts                            | همهٔ مقاله‌های منتشرشده                                 |
+| `/posts/<slug>/`         | Post + 10 recent posts at the end              | مقاله + ۱۰ مقالهٔ اخیر در انتها                         |
+| `/categories/`, `/tags/` | Categories and tags, with a page for each item | دسته‌بندی و تگ، با صفحهٔ هر مورد                        |
+| `/about/`                | About                                          | معرفی و About                                           |
+| `/connect/`              | Contact methods                                | راه‌های ارتباطی                                         |
+| `/books/`                | Reading / finished                             | در حال خواندن / خوانده‌شده                              |
+| `/fa/...`                | Persian version of posts                       | نسخهٔ فارسی مقاله‌ها                                    |
+| `404.html`               | English                                        | انگلیسی                                                 |
+
+---
+
+## Content Model / مدل محتوا
+
+**English:**
+
+- **Post:** `title`, `date`, `draft`, `translationKey`, `categories`, `tags`, `summary`. It can be English-only, Persian-only, or both.
+- **Book:** `title`, `author`, `status` (`reading` or `finished`), optional cover.
+
+**فارسی:**
+
+- **مقاله:** `title`، `date`، `draft`، `translationKey`، `categories`، `tags`، `summary`. می‌تواند فقط en، فقط fa یا هر دو باشد.
+- **کتاب:** `title`، `author`، `status` (`reading` یا `finished`)، جلد اختیاری.
+
+---
+
+## Bilingual Behavior / رفتار دوزبانه
+
+**English:**
+
+- English at the root, Persian under `/fa/`.
+- `/posts/` shows all posts: the English version, and if it is missing, the Persian version with a "Persian" label.
+- `/fa/posts/` shows only Persian posts.
+- Persian post: only the post itself gets `lang="fa" dir="rtl"`; the chrome remains English.
+- The language switcher appears only on posts that have both versions.
+
+**فارسی:**
+
+- انگلیسی روی ریشه، فارسی زیر `/fa/`.
+- `/posts/` همهٔ مقاله‌ها را نشان می‌دهد: نسخهٔ انگلیسی، و اگر نبود نسخهٔ فارسی با برچسب «Persian».
+- `/fa/posts/` فقط مقاله‌های فارسی.
+- مقالهٔ فارسی: فقط خود مقاله `lang="fa" dir="rtl"` می‌گیرد، chrome انگلیسی می‌ماند.
+- سوییچر زبان فقط روی مقاله‌هایی که هر دو نسخه را دارند.
+
+---
+
+## Post Management / مدیریت مقاله
+
+| Action / عمل                      | Method (English)                                    | روش (فارسی)                                         |
+| --------------------------------- | --------------------------------------------------- | --------------------------------------------------- |
+| Create / ایجاد                    | `hugo new` with a prepared archetype                | `hugo new` با archetype آماده                       |
+| Publish / انتشار                  | `draft: false` and push; Actions builds and deploys | `draft: false` و push؛ Actions بیلد و دیپلوی می‌کند |
+| Edit and update / ویرایش و آپدیت  | Edit the file; the "Updated" date comes from Git    | ویرایش فایل؛ تاریخ «Updated» از Git                 |
+| Temporarily remove / برداشتن موقت | `draft: true`                                       | `draft: true`                                       |
+| Delete / حذف                      | Delete the file                                     | حذف فایل                                            |
+
+---
+
+## Theme / تم
+
+**English:** Three modes: System (default), Light, and Dark, with the user's choice saved. The color palette has not been chosen yet; in Phase 4, I will bring several suggestions for approval.
+
+**فارسی:** سه حالت System (پیش‌فرض)، Light و Dark، با ذخیرهٔ انتخاب کاربر. پالت رنگ هنوز انتخاب نشده و در مرحلهٔ ۴ چند پیشنهاد برای تأیید می‌آورم.
+
+---
+
+## Phases / مراحل
+
+Each phase: explanation, your approval, implementation, testing, report, update `PROJECT_CONTEXT.md`.
+
+هر مرحله: توضیح، تأیید تو، پیاده‌سازی، تست، گزارش، آپدیت `PROJECT_CONTEXT.md`.
+
+| #   | Phase (English)              | مرحله (فارسی)               | Output (English)                                                                        | خروجی (فارسی)                                                                   |
+| --- | ---------------------------- | --------------------------- | --------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
+| 1   | **Setup**                    | **راه‌اندازی**              | Connect to the repo, install Tailwind, Pages deploy workflow, `PROJECT_CONTEXT.md`      | اتصال به ریپو، نصب Tailwind، workflow دیپلوی Pages، `PROJECT_CONTEXT.md`        |
+| 2   | **Skeleton**                 | **اسکلت**                   | `baseof`, header with mobile menu, footer, 404                                          | `baseof`، هدر با منوی موبایل، فوتر، ۴۰۴                                         |
+| 3   | **Content and Bilingualism** | **محتوا و دوزبانگی**        | Folder structure, archetypes, combined list, `lang`/`dir`, switcher, three sample posts | ساختار پوشه‌ها، archetypeها، لیست ترکیبی، `lang`/`dir`، سوییچر، سه مقالهٔ نمونه |
+| 4   | **Design and Theme**         | **طراحی و تم**              | Palette (with your approval), font, spacing, dark/light theme button                    | پالت (با تأیید تو)، فونت، فاصله‌ها، دکمهٔ تم دارک/لایت                          |
+| 5   | **Main Pages**               | **صفحه‌های اصلی**           | Home, `/posts/`, post page with 10 recent posts, categories and tags                    | Home، `/posts/`، صفحهٔ مقاله با ۱۰ مقالهٔ اخیر، دسته‌بندی و تگ                  |
+| 6   | **About, Connect, Books**    | **About، Connect، کتاب‌ها** | The remaining three pages                                                               | سه صفحهٔ باقی‌مانده                                                             |
+| 7   | **SEO and Performance**      | **SEO و پرفورمنس**          | Metadata, Open Graph, `hreflang`, sitemap, RSS (en and fa), image optimization          | متادیتا، Open Graph، `hreflang`، sitemap، RSS (en و fa)، بهینه‌سازی تصویر       |
+| 8   | **Test and Delivery**        | **تست و تحویل**             | Playwright, axe, link check, Lighthouse, CSP with `<meta>`, README                      | Playwright، axe، چک لینک، Lighthouse، CSP با `<meta>`، README                   |
+
+---
+
+## Coverage of Your Requirements / پوشش خواسته‌های تو
+
+| Requirement (English)                        | خواسته (فارسی)                          | Phase / مرحله                                           |
+| -------------------------------------------- | --------------------------------------- | ------------------------------------------------------- |
+| Create, edit, publish, update, delete a post | ایجاد، ویرایش، انتشار، آپدیت، حذف مقاله | 3 and README in 8 / ۳ و README در ۸                     |
+| Categories and tags                          | دسته‌بندی و تگ                          | 5 / ۵                                                   |
+| About, Home, Connect                         | About، Home، Connect                    | 6 and 5 / ۶ و ۵                                         |
+| Bilingual post                               | مقالهٔ دوزبانه                          | 3 / ۳                                                   |
+| Dark and light theme                         | تم تاریک و روشن                         | 4 / ۴                                                   |
+| All posts page                               | صفحهٔ همهٔ مقاله‌ها                     | 5 / ۵                                                   |
+| 10 recent posts at the end of a post         | ۱۰ مقالهٔ اخیر انتهای مقاله             | 5 / ۵                                                   |
+| Books                                        | کتاب‌ها                                 | 6 / ۶                                                   |
+| Responsive                                   | ریسپانسیو                               | Every phase, final test in 8 / هر مرحله، تست نهایی در ۸ |
+| Minimal/zen                                  | مینیمال/زن                              | 4 / ۴                                                   |
+
+---
+
+## Defaults I Will Proceed With / پیش‌فرض‌هایی که با آن‌ها جلو می‌روم
+
+**English:**
+
+1. The 10 recent posts exclude the current post and are a mix of both languages.
+2. About and the intro are one page.
+3. Connect is currently just links and `mailto` (I will ask for your channels in Phase 6).
+4. We do not currently have scheduled posts (future `publishDate`); if you want, a scheduled workflow can be added later.
+
+**فارسی:**
+
+1. ۱۰ مقالهٔ اخیر، خود مقالهٔ جاری را شامل نمی‌شود و ترکیبی از دو زبان است.
+2. About و معرفی یک صفحه‌اند.
+3. Connect فعلاً فقط لینک و mailto است (کانال‌هایت را در مرحلهٔ ۶ می‌پرسم).
+4. مقالهٔ زمان‌بندی‌شده (`publishDate` آینده) فعلاً نداریم؛ اگر بخواهی بعداً یک workflow زمان‌بندی‌شده اضافه می‌شود.
+
+---
+
+## Risks / ریسک‌ها
+
+**English:**
+
+- Pagination on the combined bilingual list and the `/fa/` menu will be tested on real output in Phase 3.
+- The "Updated" date in CI needs the full Git history (`fetch-depth: 0`).
+- A private repo on a free account may not have Pages; make the repo public.
+
+**فارسی:**
+
+- pagination روی لیست ترکیبی دو زبان و منوی `/fa/` را در مرحلهٔ ۳ روی خروجی واقعی تست می‌کنم.
+- تاریخ «Updated» در CI به تاریخچهٔ کامل Git نیاز دارد (`fetch-depth: 0`).
+- ریپوی private روی حساب رایگان ممکن است Pages نداشته باشد؛ ریپو را public بساز.
