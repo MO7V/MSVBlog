@@ -1,9 +1,42 @@
-baseURL = 'https://example.org/'
-locale = 'en-us'
-title = 'My New Hugo Project'
+baseURL = "https://MO7V.github.io/MSVBlog/"
+enableRobotsTXT = true
+locale = "en"
+defaultContentLanguage = "en"
+title = "MSV"
 
+[params]
+  description = "Ideas and thoughts on computers and technology."
+  github = "https://github.com/MO7V"
 
+# Main menu: weight decides the order in the header
+[[menus.main]]
+  name = "Home"
+  url = "/"
+  weight = 10
 
+[[menus.main]]
+  name = "Blog"
+  url = "/blog/"
+  weight = 20
+
+[[menus.main]]
+  name = "Categories"
+  url = "/categories/"
+  weight = 30
+[[menus.main]]
+  name = "Books"
+  url = "/books/"
+  weight = 40
+[[menus.main]]
+  name = "About"
+  url = "/about/"
+  weight = 50
+[[menus.main]]
+  name = "Connect"
+  url = "/connect/"
+  weight = 60
+
+# Tailwind needs to see the classes used in templates
 [build]
   [build.buildStats]
     enable = true
@@ -22,6 +55,8 @@ title = 'My New Hugo Project'
     disableWatch = true
     source = 'hugo_stats.json'
     target = 'assets/notwatching/hugo_stats.json'
+
+# Allow Hugo to run the Tailwind CLI
 [security]
   [security.exec]
     allow = ['^(dart-)?sass$', '^go$', '^git$', '^node$', '^postcss$', '^tailwindcss$']
