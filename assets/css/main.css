@@ -1,2 +1,62 @@
 @import "tailwindcss";
 @source "hugo_stats.json";
+
+/* Dark mode = the `dark` class on <html> (set by the inline script in head.html) */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ---- Design tokens (placeholder palette, apple.com-inspired; final palette comes in the design-system stage) ---- */
+:root {
+  --bg: #fbfbfd;
+  --fg: #1d1d1f;
+  --muted: #6e6e73;
+  --line: #d2d2d7;
+  --surface: #f5f5f7;
+  --accent: #0066cc;
+  color-scheme: light;
+}
+.dark {
+  --bg: #000000;
+  --fg: #f5f5f7;
+  --muted: #a1a1a6;
+  --line: #424245;
+  --surface: #1d1d1f;
+  --accent: #2997ff;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-surface: var(--surface);
+  --color-accent: var(--accent);
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", system-ui, Roboto, "Helvetica Neue", Arial, sans-serif;
+    --container-site: 56rem; /* if you want that be narow use 42rem one place to control the page width */
+}
+
+html { scroll-padding-top: 4rem; }
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 0.25rem;
+}
+
+/* ---- JS-only controls: hidden unless JS is available (html.js is added in head.html) ---- */
+.js-only { display: none; }
+.js .js-only { display: inline-flex; }
+
+/* ---- Mobile menu: collapsed only when JS can open it (no-JS users still see the links) ---- */
+@media (max-width: 47.999rem) {
+  .js #site-nav[data-open="false"] { display: none; }
+  .js .menu-btn { display: inline-flex; }
+}
+@media (min-width: 48rem) {
+  .menu-btn { display: none !important; }
+}
+.menu-btn { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { scroll-behavior: auto !important; transition: none !important; }
+}

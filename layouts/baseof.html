@@ -1,14 +1,17 @@
-<!doctype html>
-<html lang="{{ site.Language.Locale }}">
+<!DOCTYPE html>
+<html lang="{{ site.Language.Locale }}" dir="ltr">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }} | {{ site.Title }}{{ end }}</title>
-  {{ with (templates.Defer (dict "key" "global")) }}
-    {{ partial "css.html" . }}
-  {{ end }}
+  {{ partial "head.html" . }}
 </head>
-<body>
-  {{ block "main" . }}{{ end }}
+<body class="flex min-h-screen flex-col bg-bg font-sans text-fg antialiased">
+  <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-fg focus:px-3 focus:py-2 focus:text-bg">Skip to content</a>
+  {{ partial "header.html" . }}
+  <main id="main" class="flex-1">
+    {{ block "main" . }}{{ end }}
+  </main>
+  {{ partial "footer.html" . }}
+  {{ with resources.Get "js/main.js" | minify | fingerprint }}
+    <script src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" defer></script>
+  {{ end }}
 </body>
 </html>
