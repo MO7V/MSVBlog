@@ -4,23 +4,26 @@
 /* Dark mode = the `dark` class on <html> (set by the inline script in head.html) */
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* ---- Design tokens (placeholder palette, apple.com-inspired; final palette comes in the design-system stage) ---- */
+/* ---- Design tokens: cool neutral palette + indigo accent ----
+   Light text pairs reach WCAG AA (body >= 4.5:1). `--line` is decorative only. */
 :root {
-  --bg: #fbfbfd;
-  --fg: #1d1d1f;
-  --muted: #6e6e73;
-  --line: #d2d2d7;
-  --surface: #f5f5f7;
-  --accent: #0066cc;
+  --bg: #f8f9fc;
+  --fg: #1a1d29;
+  --muted: #5b6174;
+  --line: #dcdfe8;
+  --surface: #eef0f6;
+  --accent: #4f46e5;      /* indigo-600 */
+  --accent-fg: #ffffff;   /* text on top of --accent */
   color-scheme: light;
 }
 .dark {
-  --bg: #000000;
-  --fg: #f5f5f7;
-  --muted: #a1a1a6;
-  --line: #424245;
-  --surface: #1d1d1f;
-  --accent: #2997ff;
+  --bg: #0d0f17;
+  --fg: #e8eaf2;
+  --muted: #9aa1b5;
+  --line: #2a2f42;
+  --surface: #151826;
+  --accent: #818cf8;      /* indigo-400 */
+  --accent-fg: #0d0f17;
   color-scheme: dark;
 }
 
@@ -31,11 +34,21 @@
   --color-line: var(--line);
   --color-surface: var(--surface);
   --color-accent: var(--accent);
-  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", system-ui, Roboto, "Helvetica Neue", Arial, sans-serif;
-    --container-site: 56rem; /* if you want that be narow use 42rem one place to control the page width */
+  --color-accent-fg: var(--accent-fg);
+
+  /* System fonts only (no downloads). Latin first, then Persian-capable fallbacks. */
+  --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Tahoma, Arial, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+
+  --container-site: 56rem; /* one place to control the page width (use 42rem for narrower) */
 }
 
 html { scroll-padding-top: 4rem; }
+
+::selection {
+  background: var(--accent);
+  color: var(--accent-fg);
+}
 
 :focus-visible {
   outline: 2px solid var(--accent);
