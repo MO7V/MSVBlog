@@ -1,20 +1,18 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>
-  {{ if .IsHome }}{{ site.Title }}{{ else if eq .Kind "404" }}Page not found ·
-  {{ site.Title }}{{ else }}{{ .Title }} · {{ site.Title }}{{ end }}
-</title>
-<meta
-  name="description"
-  content="{{ with .Description }}{{ . }}{{ else }}{{ site.Params.description }}{{ end }}"
-/>
+<title>{{ if .IsHome }}{{ site.Title }}{{ else if eq .Kind "404" }}Page not found · {{ site.Title }}{{ else }}{{ .Title }} · {{ site.Title }}{{ end }}</title>
+<meta name="description" content="{{ with .Description }}{{ . }}{{ else }}{{ site.Params.description }}{{ end }}" />
 <link rel="canonical" href="{{ .Permalink }}" />
 
-{{/* Runs before first paint: marks JS as available and applies the saved/system
-theme (prevents a flash). */}}
+{{/* Browser UI color (mobile address bar). Keep these two values equal to --bg in main.css. */}}
+<meta name="theme-color" content="#f8f9fc" />
+
+{{/* Runs before first paint: marks JS as available, applies the saved/system theme
+     (prevents a flash) and keeps theme-color in sync whenever the `dark` class changes. */}}
 <script>
   (function () {
     var root = document.documentElement;
+    var meta = document.querySelector('meta[name="theme-color"]');
     root.classList.add("js");
     try {
       var saved = localStorage.getItem("theme");
@@ -24,18 +22,28 @@ theme (prevents a flash). */}}
           window.matchMedia("(prefers-color-scheme: dark)").matches);
       if (dark) root.classList.add("dark");
     } catch (e) {}
+    function syncThemeColor() {
+      if (meta) {
+        meta.setAttribute("content", root.classList.contains("dark") ? "#0d0f17" : "#f8f9fc");
+      }
+    }
+    syncThemeColor();
+    new MutationObserver(syncThemeColor).observe(root, {
+      attributes: true,
+      attributeFilter: ["class"],
+    });
   })();
 </script>
 
-{{ with resources.Get "css/main.css" }} {{ $opts := dict "minify"
-hugo.IsProduction }} {{ with . | css.TailwindCSS $opts }} {{ if
-hugo.IsDevelopment }}
-<link rel="stylesheet" href="{{ .RelPermalink }}" />
-{{ else }} {{ with . | fingerprint }}
-<link
-  rel="stylesheet"
-  href="{{ .RelPermalink }}"
-  integrity="{{ .Data.Integrity }}"
-  crossorigin="anonymous"
-/>
-{{ end }} {{ end }} {{ end }} {{ end }}
+{{ with resources.Get "css/main.css" }}
+  {{ $opts := dict "minify" hugo.IsProduction }}
+  {{ with . | css.TailwindCSS $opts }}
+    {{ if hugo.IsDevelopment }}
+      <link rel="stylesheet" href="{{ .RelPermalink }}" />
+    {{ else }}
+      {{ with . | fingerprint }}
+        <link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" crossorigin="anonymous" />
+      {{ end }}
+    {{ end }}
+  {{ end }}
+{{ end }}
