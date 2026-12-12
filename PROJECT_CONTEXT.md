@@ -60,21 +60,27 @@ Personal blog and portfolio-style site for personal branding in computers and te
 
 ## Folder structure (current)
 
-- hugo.toml, package.json
-- assets/css/main.css (Tailwind entry)
+- hugo.toml, package.json, .prettierignore
+- assets/css/main.css (Tailwind entry: design tokens, article typography)
+- assets/js/main.js (theme toggle and mobile menu, no dependencies)
 - layouts/baseof.html, layouts/home.html
-- layouts/\_partials/css.html (processes CSS, called through templates.Defer)
+- layouts/\_partials/head.html (meta tags, theme script, CSS pipeline), plus header and footer partials
+- layouts/\_partials/css.html (unused, see Known issues)
 - archetypes, content, data, i18n, static (empty for now)
 
 <div dir="rtl">
 
 ### ساختار پوشه‌ها (فعلی)
 
-- hugo.toml و package.json
-- assets/css/main.css (ورودی Tailwind)
+- hugo.toml و package.json و .prettierignore
+- assets/css/main.css (ورودی Tailwind: توکن‌های طراحی و تایپوگرافی مقاله)
+- assets/js/main.js (دکمه تم و منوی موبایل، بدون وابستگی)
 - layouts/baseof.html و layouts/home.html
-- layouts/\_partials/css.html (پردازش CSS؛ از طریق templates.Defer صدا زده می‌شود)
+- layouts/\_partials/head.html (تگ‌های meta، اسکریپت تم و پردازش CSS) به‌علاوه partialهای header و footer
+- layouts/\_partials/css.html (بلااستفاده؛ بخش مشکلات شناخته‌شده را ببین)
 - archetypes و content و data و i18n و static (فعلاً خالی)
+
+</div>
 
 ## Decisions
 
@@ -86,9 +92,14 @@ Personal blog and portfolio-style site for personal branding in computers and te
 - The main menu lives in hugo.toml (Home, Blog, Categories, Books, About, Connect); the Blog link points to /blog/
 - Links to the home page use `site.Home.RelPermalink`, because `relURL "/"` ignores the /MSVBlog/ base path
 - Theme: a `dark` class on the `html` element, set by an inline script in head.html before first paint; the choice is saved in localStorage (key "theme") and follows the device when nothing is saved
-- Colors are CSS variables (light and dark sets) mapped to Tailwind utilities in main.css; the current palette is a placeholder
-- Page width is a single token, `--container-site` (48rem), used as `max-w-site` by the header and footer
+- Design system (stage 3): cool-neutral palette with an indigo accent, defined as CSS variables (light and dark sets) in main.css and mapped to Tailwind utilities through `@theme inline` (bg, fg, muted, line, surface, accent, accent-fg)
+- Fonts are system fonts only (no font downloads): `font-sans` with Tahoma as the Persian-capable fallback, and `font-mono` for code
+- Article typography is plain CSS under the `.article` class (inside `@layer components`), because article HTML comes from Markdown and cannot carry utility classes; it uses logical properties only, so one set of rules serves RTL and LTR; code blocks always stay left-to-right
+- Article direction is set on the article itself (`lang` and `dir` on the `.article` element); `<html>` stays `dir="ltr"` because the UI is English
+- `<meta name="theme-color">` matches `--bg` and is kept in sync with the active theme by the inline script in head.html (a MutationObserver watches the `dark` class); if `--bg` changes, update both values in head.html
+- Page width is a single token, `--container-site` (56rem), used as `max-w-site` by the header and footer
 - Header: site name and menu on the left, theme toggle on the far right; the footer is slim, with a GitHub icon linked from `params.github`
+- Prettier must not format Hugo templates (`layouts/` is in .prettierignore)
 
 <div dir="rtl">
 
@@ -102,25 +113,32 @@ Personal blog and portfolio-style site for personal branding in computers and te
 - منوی اصلی در hugo.toml تعریف می‌شود (Home و Blog و Categories و Books و About و Connect)؛ لینک Blog به /blog/ می‌رود
 - لینک به صفحه اصلی با `site.Home.RelPermalink` ساخته می‌شود، چون `relURL "/"` زیرمسیر /MSVBlog/ را نادیده می‌گیرد
 - تم: کلاس `dark` روی عنصر `html`، که یک اسکریپت داخل head.html پیش از اولین رندر آن را تنظیم می‌کند؛ انتخاب کاربر در localStorage (با کلید "theme") ذخیره می‌شود و اگر چیزی ذخیره نشده باشد تم دستگاه اعمال می‌شود
-- رنگ‌ها متغیر CSS هستند (دو مجموعه روشن و تیره) و در main.css به کلاس‌های Tailwind وصل شده‌اند؛ پالت فعلی موقتی است
-- عرض صفحه یک توکن واحد است، `--container-site` (برابر 48rem)، که هدر و فوتر با `max-w-site` از آن استفاده می‌کنند
+- سیستم طراحی (مرحله ۳): پالت خنثی سرد با رنگ تأکید ایندیگو، به‌صورت متغیر CSS (دو مجموعه روشن و تیره) در main.css، که با `@theme inline` به کلاس‌های Tailwind وصل شده است (bg و fg و muted و line و surface و accent و accent-fg)
+- فونت‌ها فقط فونت سیستمی هستند (بدون دانلود فونت): `font-sans` با Tahoma به‌عنوان جایگزین سازگار با فارسی، و `font-mono` برای کد
+- تایپوگرافی مقاله CSS معمولی زیر کلاس `.article` است (داخل `@layer components`)، چون HTML مقاله از Markdown می‌آید و نمی‌تواند کلاس ابزاری بگیرد؛ فقط از ویژگی‌های منطقی استفاده می‌کند تا یک مجموعه قاعده هم RTL و هم LTR را پوشش دهد؛ بلوک‌های کد همیشه چپ‌به‌راست می‌مانند
+- جهت مقاله روی خود مقاله تنظیم می‌شود (`lang` و `dir` روی عنصر `.article`)؛ عنصر `<html>` چون رابط انگلیسی است `dir="ltr"` می‌ماند
+- تگ `<meta name="theme-color">` با `--bg` هماهنگ است و اسکریپت داخل head.html آن را با تم فعال همگام نگه می‌دارد (یک MutationObserver کلاس `dark` را زیر نظر دارد)؛ اگر `--bg` عوض شود، هر دو مقدار در head.html باید به‌روز شوند
+- عرض صفحه یک توکن واحد است، `--container-site` (برابر 56rem)، که هدر و فوتر با `max-w-site` از آن استفاده می‌کنند
 - هدر: اسم سایت و منو در چپ و دکمه تم در راست‌ترین نقطه؛ فوتر باریک است و آیکون GitHub از `params.github` لینک می‌گیرد
+- Prettier نباید قالب‌های Hugo را فرمت کند (پوشه `layouts/` در .prettierignore است)
 
 </div>
 
 ## Stage status
 
 - Stage 1 (Git + Tailwind): done
-- Stage 2 (header, footer, 404): done (merged into main through a pull request; tested manually, no automated tests yet)
-- Stage 3: not started
+- Stage 2 (header, footer, 404): done (merged into main through a pull request; tested manually)
+- Stage 3 (design system): done (merged through a pull request; checked manually in both themes and both directions on a temporary sample page that was then removed)
+- Stage 3.5 (automated tests, separate branch): not started
 
 <div dir="rtl">
 
 ### وضعیت مرحله‌ها
 
 - مرحله ۱ (Git و Tailwind): انجام شده
-- مرحله ۲ (header و footer و 404): انجام شده (با pull request در main ادغام شد؛ دستی تست شده و هنوز تست خودکار ندارد)
-- مرحله ۳: شروع نشده،
+- مرحله ۲ (header و footer و 404): انجام شده (با pull request در main ادغام شد؛ دستی تست شده)
+- مرحله ۳ (سیستم طراحی): انجام شده (با pull request ادغام شد؛ در هر دو تم و هر دو جهت روی یک صفحه نمونه موقت دستی بررسی شد و سپس آن صفحه حذف شد)
+- مرحله ۳.۵ (تست خودکار، در شاخه جداگانه): شروع نشده
 
 </div>
 
@@ -129,8 +147,10 @@ Personal blog and portfolio-style site for personal branding in computers and te
 - WARN: no layout for kind "taxonomy" (resolved when category/tag pages are built)
 - Menu links Blog, Categories, Books, About and Connect return 404 until those pages are built
 - layouts/\_partials/css.html is no longer called by any template (CSS is processed in head.html); remove it in a cleanup commit
-- No automated tests yet; header, theme toggle, mobile menu and 404 page were checked manually
+- No automated tests yet; header, theme toggle, mobile menu, 404 page and the design tokens were checked manually
+- Text contrast was calculated by hand, not yet tested automatically
 - Stray package.json/node_modules exist one folder above MyBlog and can be deleted
+- The `hugo` command does not delete old files from `public/`; delete `public/` (or build with `--cleanDestinationDir`) when a removed page still shows up
 
 <div dir="rtl">
 
@@ -139,21 +159,25 @@ Personal blog and portfolio-style site for personal branding in computers and te
 - هشدار نبودن layout برای نوع taxonomy (با ساخت صفحه‌های دسته‌بندی و تگ برطرف می‌شود)
 - لینک‌های منوی Blog و Categories و Books و About و Connect تا ساخته شدن آن صفحه‌ها ۴۰۴ می‌دهند
 - فایل layouts/\_partials/css.html دیگر توسط هیچ template صدا زده نمی‌شود (CSS در head.html پردازش می‌شود)؛ در یک commit پاک‌سازی حذف شود
-- هنوز تست خودکار وجود ندارد؛ هدر، دکمه تم، منوی موبایل و صفحه ۴۰۴ دستی بررسی شده‌اند
+- هنوز تست خودکار وجود ندارد؛ هدر، دکمه تم، منوی موبایل، صفحه ۴۰۴ و توکن‌های طراحی دستی بررسی شده‌اند
+- کنتراست متن دستی محاسبه شده و هنوز تست خودکار ندارد
 - یک package.json و node_modules اضافه یک پوشه بالاتر از MyBlog مانده که می‌شود پاکش کرد
+- دستور `hugo` فایل‌های قدیمی را از `public/` پاک نمی‌کند؛ وقتی صفحه‌ای که حذف شده هنوز دیده می‌شود، پوشه `public/` را پاک کنید (یا با `--cleanDestinationDir` بیلد بگیرید)
 
 </div>
 
 ## Remaining work
 
-- Stage 3 onward as approved
+- Stage 3.5: automated tests on a separate branch: Hugo build without errors or warnings, HTML validation, Playwright browser tests (header, footer, 404, theme toggle and persistence, mobile menu, responsive layout), axe accessibility including contrast in both themes, and a GitHub Actions workflow that runs them on every pull request
 - Cleanup: remove the unused layouts/\_partials/css.html
-- Optional: automated tests (Playwright) for the header, theme toggle and mobile menu
+- Pages and layouts for the remaining requirements (articles, categories, books, About, Connect), as approved stage by stage
+
 <div dir="rtl">
 
 ### کارهای باقی‌مانده
 
-- از مرحله ۳ به بعد، طبق مراحل تأییدشده
+- مرحله ۳.۵: تست خودکار در شاخه جداگانه: بیلد Hugo بدون خطا و هشدار، اعتبارسنجی HTML، تست مرورگر با Playwright (هدر، فوتر، ۴۰۴، دکمه تم و ماندگاری آن، منوی موبایل، چیدمان واکنش‌گرا)، دسترسی‌پذیری با axe شامل کنتراست در هر دو تم، و یک workflow در GitHub Actions که روی هر pull request اجرا شود
 - پاک‌سازی: حذف فایل بلااستفاده layouts/\_partials/css.html
-- اختیاری: تست خودکار (Playwright) برای هدر و دکمه تم و منوی موبایل
+- صفحه‌ها و layoutهای نیازمندی‌های باقی‌مانده (مقاله‌ها، دسته‌بندی‌ها، کتاب‌ها، About و Connect)، طبق تأیید مرحله‌به‌مرحله
+
 </div>
