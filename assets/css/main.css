@@ -4,23 +4,26 @@
 /* Dark mode = the `dark` class on <html> (set by the inline script in head.html) */
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* ---- Design tokens (placeholder palette, apple.com-inspired; final palette comes in the design-system stage) ---- */
+/* ---- Design tokens: cool neutral palette + indigo accent ----
+   Light text pairs reach WCAG AA (body >= 4.5:1). `--line` is decorative only. */
 :root {
-  --bg: #fbfbfd;
-  --fg: #1d1d1f;
-  --muted: #6e6e73;
-  --line: #d2d2d7;
-  --surface: #f5f5f7;
-  --accent: #0066cc;
+  --bg: #f8f9fc;
+  --fg: #1a1d29;
+  --muted: #5b6174;
+  --line: #dcdfe8;
+  --surface: #eef0f6;
+  --accent: #4f46e5;      /* indigo-600 */
+  --accent-fg: #ffffff;   /* text on top of --accent */
   color-scheme: light;
 }
 .dark {
-  --bg: #000000;
-  --fg: #f5f5f7;
-  --muted: #a1a1a6;
-  --line: #424245;
-  --surface: #1d1d1f;
-  --accent: #2997ff;
+  --bg: #0d0f17;
+  --fg: #e8eaf2;
+  --muted: #9aa1b5;
+  --line: #2a2f42;
+  --surface: #151826;
+  --accent: #818cf8;      /* indigo-400 */
+  --accent-fg: #0d0f17;
   color-scheme: dark;
 }
 
@@ -31,11 +34,21 @@
   --color-line: var(--line);
   --color-surface: var(--surface);
   --color-accent: var(--accent);
-  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", system-ui, Roboto, "Helvetica Neue", Arial, sans-serif;
-    --container-site: 56rem; /* if you want that be narow use 42rem one place to control the page width */
+  --color-accent-fg: var(--accent-fg);
+
+  /* System fonts only (no downloads). Latin first, then Persian-capable fallbacks. */
+  --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Tahoma, Arial, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+
+  --container-site: 56rem; /* one place to control the page width (use 42rem for narrower) */
 }
 
 html { scroll-padding-top: 4rem; }
+
+::selection {
+  background: var(--accent);
+  color: var(--accent-fg);
+}
 
 :focus-visible {
   outline: 2px solid var(--accent);
@@ -59,4 +72,110 @@ html { scroll-padding-top: 4rem; }
 
 @media (prefers-reduced-motion: reduce) {
   * { scroll-behavior: auto !important; transition: none !important; }
+}
+/* ---- Article typography ----
+   Usage: <div class="article" lang="fa" dir="rtl"> ... </div>   (or lang="en" dir="ltr")
+   Logical properties only (inline/block), so RTL and LTR share the same rules. */
+@layer components {
+  .article {
+    font-size: 1.0625rem;
+    line-height: 1.75;
+    text-align: start;
+    overflow-wrap: break-word;
+  }
+  .article:lang(fa),
+  .article[dir="rtl"] {
+    line-height: 2.05;
+  }
+
+  /* Vertical rhythm between blocks */
+  .article > * + * { margin-block-start: 1.25em; }
+
+  /* Headings */
+  .article :is(h2, h3, h4) {
+    font-weight: 600;
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+    margin-block: 2em 0.6em;
+  }
+  .article h2 { font-size: 1.5rem; }
+  .article h3 { font-size: 1.25rem; }
+  .article h4 { font-size: 1.0625rem; }
+
+  /* Links */
+  .article a {
+    color: var(--accent);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+  }
+  .article a:hover { text-decoration-thickness: 2px; }
+
+  /* Lists (preflight removes the defaults) */
+  .article :is(ul, ol) { padding-inline-start: 1.5em; }
+  .article ul { list-style: disc; }
+  .article ol { list-style: decimal; }
+  .article li + li { margin-block-start: 0.4em; }
+  .article li::marker { color: var(--muted); }
+
+  /* Quotes and rules */
+  .article blockquote {
+    border-inline-start: 3px solid var(--line);
+    padding-inline-start: 1em;
+    color: var(--muted);
+  }
+  .article hr {
+    border: 0;
+    border-block-start: 1px solid var(--line);
+    margin-block: 2.5em;
+  }
+
+  /* Images */
+  .article img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 0.5rem;
+  }
+
+  /* Code: always left-to-right, even inside Persian articles */
+  .article :is(code, pre) {
+    font-family: var(--font-mono);
+    direction: ltr;
+  }
+  .article code {
+    font-size: 0.9em;
+    background: var(--surface);
+    padding: 0.15em 0.4em;
+    border-radius: 0.25rem;
+    unicode-bidi: isolate;
+  }
+  .article pre {
+    text-align: left;
+    overflow-x: auto;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 0.5rem;
+    padding: 1em 1.25em;
+    font-size: 0.9em;
+    line-height: 1.6;
+  }
+  .article pre code {
+    background: transparent;
+    padding: 0;
+    font-size: inherit;
+  }
+
+  /* Tables scroll inside themselves instead of breaking the page width */
+  .article table {
+    display: block;
+    width: 100%;
+    overflow-x: auto;
+    border-collapse: collapse;
+  }
+  .article :is(th, td) {
+    padding: 0.5em 0.75em;
+    border-block-end: 1px solid var(--line);
+    text-align: start;
+  }
+  .article th { font-weight: 600; }
 }
