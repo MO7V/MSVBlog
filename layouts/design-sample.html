@@ -1,0 +1,98 @@
+
+{{ define "main" }}
+<div class="mx-auto max-w-site px-4 py-10 sm:px-6">
+  <h1 class="text-3xl font-semibold tracking-tight">Design system sample</h1>
+  <p class="mt-2 text-muted">Temporary page. Toggle the theme and compare both directions.</p>
+
+  <!-- Color tokens -->
+  <h2 class="mt-10 text-xl font-semibold">Color tokens</h2>
+  <div class="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3">
+    <div class="rounded-lg border border-line p-3">
+      <div class="h-12 rounded-md border border-line bg-bg"></div>
+      <p class="mt-2 text-sm">bg</p>
+    </div>
+    <div class="rounded-lg border border-line p-3">
+      <div class="h-12 rounded-md border border-line bg-surface"></div>
+      <p class="mt-2 text-sm">surface</p>
+    </div>
+    <div class="rounded-lg border border-line p-3">
+      <div class="h-12 rounded-md bg-fg"></div>
+      <p class="mt-2 text-sm">fg</p>
+    </div>
+    <div class="rounded-lg border border-line p-3">
+      <div class="h-12 rounded-md bg-muted"></div>
+      <p class="mt-2 text-sm">muted</p>
+    </div>
+    <div class="rounded-lg border border-line p-3">
+      <div class="h-12 rounded-md bg-line"></div>
+      <p class="mt-2 text-sm">line</p>
+    </div>
+    <div class="rounded-lg border border-line p-3">
+      <div class="h-12 rounded-md bg-accent"></div>
+      <p class="mt-2 text-sm">accent</p>
+    </div>
+  </div>
+
+  <!-- Components -->
+  <h2 class="mt-10 text-xl font-semibold">Buttons and text</h2>
+  <div class="mt-4 flex flex-wrap items-center gap-3">
+    <a href="#" class="inline-flex rounded-md bg-accent px-4 py-2 text-sm font-medium text-accent-fg">Primary</a>
+    <a href="#" class="inline-flex rounded-md border border-line bg-surface px-4 py-2 text-sm font-medium">Secondary</a>
+    <span class="text-sm text-muted">Muted text sample</span>
+  </div>
+
+  <!-- English article (LTR) -->
+  <h2 class="mt-10 text-xl font-semibold">English article (LTR)</h2>
+  <article class="article mt-4 rounded-lg border border-line p-6" lang="en" dir="ltr">
+    <h2>A heading level two</h2>
+    <p>This is a paragraph with a <a href="#">link</a>, some <code>inline code</code>, and enough text to wrap onto a second line so you can judge line height and measure.</p>
+    <h3>A heading level three</h3>
+    <ul>
+      <li>First item</li>
+      <li>Second item</li>
+    </ul>
+    <ol>
+      <li>Step one</li>
+      <li>Step two</li>
+    </ol>
+    <blockquote><p>A quote that should look quieter than the body text.</p></blockquote>
+    <pre><code>hugo server -D
+git commit -m "feat: example"</code></pre>
+    <hr>
+    <table>
+      <thead><tr><th>Token</th><th>Purpose</th></tr></thead>
+      <tbody>
+        <tr><td>accent</td><td>Links and highlights</td></tr>
+        <tr><td>muted</td><td>Secondary text</td></tr>
+      </tbody>
+    </table>
+  </article>
+
+  <!-- Persian article (RTL) -->
+  <h2 class="mt-10 text-xl font-semibold">Persian article (RTL)</h2>
+  <article class="article mt-4 rounded-lg border border-line p-6" lang="fa" dir="rtl">
+    <h2>یک تیتر سطح دو</h2>
+    <p>این یک پاراگراف فارسی با یک <a href="#">لینک</a> و یک عبارت کد مثل <code>git status</code> است. متن باید آن‌قدر طولانی باشد که به خط دوم برود تا فاصله خطوط و خوانایی را بسنجیم.</p>
+    <h3>یک تیتر سطح سه</h3>
+    <ul>
+      <li>مورد اول</li>
+      <li>مورد دوم</li>
+    </ul>
+    <ol>
+      <li>مرحله اول</li>
+      <li>مرحله دوم</li>
+    </ol>
+    <blockquote><p>یک نقل‌قول که باید آرام‌تر از متن اصلی دیده شود.</p></blockquote>
+    <pre><code>hugo server -D
+git commit -m "feat: example"</code></pre>
+    <hr>
+    <table>
+      <thead><tr><th>توکن</th><th>کاربرد</th></tr></thead>
+      <tbody>
+        <tr><td>accent</td><td>لینک‌ها و تأکیدها</td></tr>
+        <tr><td>muted</td><td>متن ثانویه</td></tr>
+      </tbody>
+    </table>
+  </article>
+</div>
+{{ end }}
