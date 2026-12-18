@@ -3,6 +3,7 @@
 <title>{{ if .IsHome }}{{ site.Title }}{{ else if eq .Kind "404" }}Page not found · {{ site.Title }}{{ else }}{{ .Title }} · {{ site.Title }}{{ end }}</title>
 <meta name="description" content="{{ with .Description }}{{ . }}{{ else }}{{ site.Params.description }}{{ end }}" />
 <link rel="canonical" href="{{ .Permalink }}" />
+<link rel="icon" href="{{ "favicon.svg" | relURL }}" type="image/svg+xml" />
 
 {{/* Browser UI color (mobile address bar). Keep these two values equal to --bg in main.css. */}}
 <meta name="theme-color" content="#f8f9fc" />
