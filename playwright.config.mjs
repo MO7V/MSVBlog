@@ -14,7 +14,10 @@ export default defineConfig({
   },
 
   projects: [
-    { name: 'chromium', use: { ...devices['Desktop Chrome'] } },
+    {
+      name: 'chromium',
+      use: { ...devices['Desktop Chrome'], channel: 'msedge' },
+    },
   ],
 
   // Playwright قبل از تست‌ها خودش سایت رو بالا میاره
