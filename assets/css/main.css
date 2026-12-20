@@ -12,7 +12,7 @@
   --muted: #5b6174;
   --line: #dcdfe8;
   --surface: #eef0f6;
-  --accent: #4f46e5;      /* indigo-600 */
+   --accent: #4338ca;      /* indigo-700 */
   --accent-fg: #ffffff;   /* text on top of --accent */
   color-scheme: light;
 }
@@ -22,7 +22,7 @@
   --muted: #9aa1b5;
   --line: #2a2f42;
   --surface: #151826;
-  --accent: #818cf8;      /* indigo-400 */
+  --accent: #818cf8;      /* indigo-400  */
   --accent-fg: #0d0f17;
   color-scheme: dark;
 }

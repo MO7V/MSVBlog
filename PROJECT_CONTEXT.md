@@ -46,6 +46,7 @@ Personal blog and portfolio-style site for personal branding in computers and te
 
 - Hugo v0.169 (extended), no ready-made themes; layouts, partials, CSS and JS are custom
 - Tailwind CSS v4 via Hugo's css.TailwindCSS and the npm CLI
+- GSAP (core only, no plugins) from npm, bundled by Hugo's js.Build and loaded only on the 404 page
 - Tests: Playwright (`@playwright/test`) and `@axe-core/playwright`, run with `npm test`
 - Hosting: GitHub Pages (repo: MO7V/MSVBlog), no custom domain for now
 
@@ -55,6 +56,7 @@ Personal blog and portfolio-style site for personal branding in computers and te
 
 - Hugo نسخه ۰.۱۶۹ (extended)، بدون هیچ قالب آماده؛ layoutها، partialها، CSS و JS همه سفارشی‌اند
 - Tailwind CSS نسخه ۴ از طریق css.TailwindCSS در Hugo و CLI نصب‌شده با npm
+- GSAP (فقط هسته، بدون پلاگین) از npm، که با js.Build خود Hugo باندل می‌شود و فقط در صفحه ۴۰۴ لود می‌شود
 - تست‌ها: Playwright (`@playwright/test`) و `@axe-core/playwright`، با دستور `npm test` اجرا می‌شوند
 - میزبانی: GitHub Pages (ریپو: MO7V/MSVBlog)، فعلاً بدون دامنه اختصاصی
 
@@ -71,6 +73,9 @@ Personal blog and portfolio-style site for personal branding in computers and te
 - tests/ (Playwright specs: pages, layout, theme, responsive, a11y, health)
 - static/favicon.svg
 - archetypes, content, data, i18n (empty for now)
+- assets/js/404.js (GSAP animation, 404 page only)            ← بعد از خط main.js اضافه شود
+- layouts/baseof.html, layouts/home.html, layouts/404.html
+- tests/ (Playwright specs: pages, layout, theme, responsive, a11y, health, 404-animation)
 
 <div dir="rtl">
 
@@ -85,6 +90,9 @@ Personal blog and portfolio-style site for personal branding in computers and te
 - tests/ (تست‌های Playwright: pages و layout و theme و responsive و a11y و health)
 - static/favicon.svg
 - archetypes و content و data و i18n (فعلاً خالی)
+- assets/js/404.js (انیمیشن GSAP، فقط صفحه ۴۰۴)               ← بعد از خط main.js اضافه شود
+- layouts/baseof.html و layouts/home.html و layouts/404.html
+- tests/ (تست‌های Playwright: pages و layout و theme و responsive و a11y و health و 404-animation)
 
 </div>
 
@@ -110,6 +118,11 @@ Personal blog and portfolio-style site for personal branding in computers and te
 - Tests (stage 3.5): `playwright.config.mjs` starts `hugo server --environment production --minify --disableLiveReload --renderToMemory` on port 1313 with `--baseURL http://localhost:1313/` before the tests; one project (Chromium engine) that runs with `channel: 'msedge'`
 - The health test fails on any console error, failed or 4xx/5xx file (except the 404 page's own status) and any request to another origin; this enforces the rule "system fonts, no external requests"
 - The accessibility test runs axe with WCAG A and AA tags on the home and 404 pages in both themes, and on the open mobile menu
+- The 404 artwork is a monoline SVG "404" in layouts/404.html: the two 4s and the 0 (an open ring) are strokes that GSAP draws once, and an accent-colored dot floats by itself in the ring's gap (it does not depend on the pointer)
+- A tiny inline script in 404.html adds the class `anim-404` to `<html>`, and a `<style>` inside the SVG hides the artwork only under `prefers-reduced-motion: no-preference`, so nothing flashes before the animation starts; the class is removed after 6 seconds as a safety net so the page is never blank if the bundle fails; with reduced motion or without JavaScript the finished artwork is shown at once
+- assets/js/404.js sets `data-anim-404="done"` on `<html>` when the entrance ends (immediately under reduced motion); tests wait for it instead of guessing timings
+- Light-mode accent is now `#4338ca` (indigo-700) instead of `#4f46e5`; dark mode is unchanged (`#818cf8`, indigo-400). Contrast in light mode is 7.51:1 on --bg and 6.94:1 on --surface; a darker dark-mode accent (indigo-500) fails AA at 4.28:1, so dark stays. Red, teal and sky were evaluated and not chosen
+- Tests (stage 3.99): tests/404-animation.spec.js covers default motion, the dot moving on its own, no console errors, the GSAP bundle loading only on the 404 page, reduced motion, and JavaScript disabled
 
 <div dir="rtl">
 
@@ -135,6 +148,11 @@ Personal blog and portfolio-style site for personal branding in computers and te
 - تست‌ها (مرحله ۳.۵): فایل `playwright.config.mjs` پیش از تست‌ها دستور `hugo server --environment production --minify --disableLiveReload --renderToMemory` را روی پورت ۱۳۱۳ و با `--baseURL http://localhost:1313/` اجرا می‌کند؛ فقط یک project (موتور Chromium) تعریف شده که با `channel: 'msedge'` اجرا می‌شود
 - تست سلامت (health) با هر خطای کنسول، هر فایل ناموفق یا با کد ۴۰۰ به بالا (به‌جز وضعیت خود صفحه ۴۰۴) و هر درخواست به مبدأ دیگر شکست می‌خورد؛ این تست قاعده «فونت سیستمی و بدون درخواست بیرونی» را اجرا می‌کند
 - تست دسترس‌پذیری، axe را با برچسب‌های WCAG سطح A و AA روی صفحه اصلی و ۴۰۴ در هر دو تم، و روی منوی موبایل در حالت باز اجرا می‌کند
+- هنر صفحه ۴۰۴ یک SVG خطی و تک‌ضخامت از «۴۰۴» در layouts/404.html است: دو «۴» و «۰» (یک حلقه‌ی باز) خط‌هایی هستند که GSAP یک بار می‌کشد، و یک نقطه‌ی هم‌رنگ accent خودبه‌خود در شکاف حلقه شناور است (به ماوس وابسته نیست)
+- یک اسکریپت کوچک inline در 404.html کلاس `anim-404` را روی `<html>` می‌گذارد و یک `<style>` داخل SVG هنر را فقط وقتی `prefers-reduced-motion: no-preference` فعال است پنهان می‌کند، تا پیش از شروع انیمیشن فلشی دیده نشود؛ کلاس بعد از ۶ ثانیه به‌عنوان شبکه‌ی ایمنی برداشته می‌شود تا اگر باندل لود نشد، صفحه خالی نماند؛ با reduced-motion یا بدون JavaScript هنر کامل بلافاصله دیده می‌شود
+- فایل assets/js/404.js وقتی ورود تمام شد (و در حالت reduced-motion بلافاصله) صفت `data-anim-404="done"` را روی `<html>` می‌گذارد؛ تست‌ها به‌جای حدس زدن زمان‌بندی، منتظر همین می‌مانند
+- رنگ accent در تم روشن حالا `#4338ca` (indigo-700) است، به‌جای `#4f46e5`؛ تم تیره بدون تغییر است (`#818cf8` یعنی indigo-400). کنتراست تم روشن ۷٫۵۱ به ۱ روی --bg و ۶٫۹۴ به ۱ روی --surface است؛ accent تیره‌تر در تم تیره (indigo-500) با ۴٫۲۸ به ۱ سطح AA را رد می‌کند، پس تم تیره همان می‌ماند. قرمز و سبزآبی و آبی بررسی شدند و انتخاب نشدند
+- تست‌ها (مرحله ۳.۹۹): فایل tests/404-animation.spec.js حالت عادی، حرکت خودکار نقطه، نبودن خطای کنسول، لود شدن باندل GSAP فقط در صفحه ۴۰۴، حالت reduced-motion و حالت بدون JavaScript را پوشش می‌دهد
 
 </div>
 
@@ -144,7 +162,7 @@ Personal blog and portfolio-style site for personal branding in computers and te
 - Stage 2 (header, footer, 404): done (merged into main through a pull request; tested manually)
 - Stage 3 (design system): done (merged through a pull request; checked manually in both themes and both directions on a temporary sample page that was then removed)
 - Stage 3.5 (automated tests, separate branch feature/automated-checks): done (Playwright tests for pages, header and footer, theme, responsive layout, accessibility and page health; all pass locally; merged through a squash-merged pull request)
-- Stage 3.99 (GSAP and an animated 404 heading): proposed, waiting for approval
+- Stage 3.99 (GSAP and an animated 404 page): done (Playwright tests added; squash-merged through a pull request)
 
 <div dir="rtl">
 
@@ -153,9 +171,8 @@ Personal blog and portfolio-style site for personal branding in computers and te
 - مرحله ۱ (Git و Tailwind): انجام شده
 - مرحله ۲ (header و footer و 404): انجام شده (با pull request در main ادغام شد؛ دستی تست شده)
 - مرحله ۳ (سیستم طراحی): انجام شده (با pull request ادغام شد؛ در هر دو تم و هر دو جهت روی یک صفحه نمونه موقت دستی بررسی شد و سپس آن صفحه حذف شد)
-- مرحله ۳.۵ (تست خودکار، در شاخه جداگانه feature/automated-checks): انجام شده (تست‌های Playwright برای صفحه‌ها، هدر و فوتر، تم، چیدمان واکنش‌گرا، دسترس‌پذیری و سلامت صفحه؛ همه در سیستم خودم پاس می‌شوند؛ با pull request و Squash merge ادغام شد)
-- مرحله ۳.۹۹ (نصب GSAP و انیمیشن عنوان ۴۰۴): پیشنهاد شده، منتظر تأیید
-
+- مرحله ۳.۵ (تست خودکار، در شاخه جداگانه feature/automated-checks): انجام شده (تست‌های Playwright برای صفحه‌ها، هدر و فوتر، تم، چیدمان واکنش‌گرا، دسترس‌پذیری و سلامت صفحه؛ همه در سیستم خودم پاس می‌شوند؛
+- مرحله ۳.۹۹ (نصب GSAP و انیمیشن صفحه ۴۰۴): انجام شده (تست Playwright اضافه شد؛ با pull request و Squash merge ادغام شد)
 </div>
 
 ## Known issues
@@ -169,6 +186,8 @@ Personal blog and portfolio-style site for personal branding in computers and te
 - HTML validation and a "build without warnings" check are not automated yet
 - Stray package.json/node_modules exist one folder above MyBlog and can be deleted
 - The `hugo` command does not delete old files from `public/`; delete `public/` (or build with `--cleanDestinationDir`) when a removed page still shows up
+- GSAP and Tailwind come from node_modules, so any CI or deployment build must run `npm ci` before `hugo`
+- The 404 page contains an inline script and a `<style>` inside the SVG; check them when HTML validation is automated
 
 <div dir="rtl">
 
@@ -183,6 +202,8 @@ Personal blog and portfolio-style site for personal branding in computers and te
 - اعتبارسنجی HTML و بررسی «بیلد بدون هشدار» هنوز خودکار نشده‌اند
 - یک package.json و node_modules اضافه یک پوشه بالاتر از MyBlog مانده که می‌شود پاکش کرد
 - دستور `hugo` فایل‌های قدیمی را از `public/` پاک نمی‌کند؛ وقتی صفحه‌ای که حذف شده هنوز دیده می‌شود، پوشه `public/` را پاک کنید (یا با `--cleanDestinationDir` بیلد بگیرید)
+- GSAP و Tailwind از node_modules می‌آیند، پس هر بیلد CI یا استقرار باید پیش از `hugo` دستور `npm ci` را اجرا کند
+- صفحه ۴۰۴ یک اسکریپت inline و یک `<style>` داخل SVG دارد؛ وقتی اعتبارسنجی HTML خودکار شد، این‌ها را بررسی کنید
 
 </div>
 
@@ -192,6 +213,7 @@ Personal blog and portfolio-style site for personal branding in computers and te
 - Left over from the original stage 3.5 plan: HTML validation; a build check with no errors or warnings (possible once the taxonomy templates exist); a GitHub Actions workflow that runs the tests on every pull request (planned for the deployment stage, together with the sub-path check)
 - Cleanup: remove the unused layouts/\_partials/css.html
 - Pages and layouts for the remaining requirements (articles, categories, books, About, Connect), as approved stage by stage
+; the workflow must run `npm ci` before building
 
 <div dir="rtl">
 
@@ -200,6 +222,7 @@ Personal blog and portfolio-style site for personal branding in computers and te
 - مرحله ۳.۹۹ (پس از تأیید): نصب GSAP (فقط هسته، با `js.Build` خود Hugo باندل می‌شود و فقط در صفحه ۴۰۴ لود می‌شود)، انیمیشن مینیمال ارقام عنوان «۴۰۴»، نادیده گرفتن انیمیشن در صورت فعال بودن `prefers-reduced-motion`، و یک تست کوچک Playwright
 - باقی‌مانده از طرح اولیه مرحله ۳.۵: اعتبارسنجی HTML؛ بررسی بیلد بدون خطا و هشدار (پس از ساخته شدن قالب‌های taxonomy ممکن می‌شود)؛ و workflow در GitHub Actions که تست‌ها را روی هر pull request اجرا کند (برای مرحله استقرار برنامه‌ریزی شده، همراه با بررسی زیرمسیر)
 - پاک‌سازی: حذف فایل بلااستفاده layouts/\_partials/css.html
-- صفحه‌ها و layoutهای نیازمندی‌های باقی‌مانده (مقاله‌ها، دسته‌بندی‌ها، کتاب‌ها، About و Connect)، طبق تأیید مرحله‌به‌مرحله
+- صفحه‌ها و layoutهای نیازمندی‌های باقی‌مانده (مقاله‌ها، دسته‌بندی‌ها، کتاب‌ها، About و Connect)، دمرحله‌به‌مرحل
+؛ این workflow باید پیش از بیلد `npm ci` را اجرا کند
 
 </div>
