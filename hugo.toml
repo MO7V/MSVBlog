@@ -1,40 +1,66 @@
 baseURL = "https://MO7V.github.io/MSVBlog/"
 enableRobotsTXT = true
-locale = "en"
-defaultContentLanguage = "en"
 title = "MSV"
+
+# English stays at the root (/), Persian lives under /fa/
+defaultContentLanguage = "en"
+defaultContentLanguageInSubdir = false
 
 [params]
   description = "Ideas and thoughts on computers and technology."
   github = "https://github.com/MO7V"
 
-# Main menu: weight decides the order in the header
-[[menus.main]]
-  name = "Home"
-  url = "/"
-  weight = 10
+[languages]
+  [languages.en]
+    label = "English"
+    locale = "en"
+    direction = "ltr"
+    weight = 1
 
-[[menus.main]]
-  name = "Blog"
-  url = "/blog/"
-  weight = 20
+    # Main menu: weight decides the order in the header
+    [[languages.en.menus.main]]
+      name = "Home"
+      url = "/"
+      weight = 10
+    [[languages.en.menus.main]]
+      name = "Blog"
+      url = "/blog/"
+      weight = 20
+    [[languages.en.menus.main]]
+      name = "Categories"
+      url = "/categories/"
+      weight = 30
+    [[languages.en.menus.main]]
+      name = "Books"
+      url = "/books/"
+      weight = 40
+    [[languages.en.menus.main]]
+      name = "About"
+      url = "/about/"
+      weight = 50
+    [[languages.en.menus.main]]
+      name = "Connect"
+      url = "/connect/"
+      weight = 60
 
-[[menus.main]]
-  name = "Categories"
-  url = "/categories/"
-  weight = 30
-[[menus.main]]
-  name = "Books"
-  url = "/books/"
-  weight = 40
-[[menus.main]]
-  name = "About"
-  url = "/about/"
-  weight = 50
-[[menus.main]]
-  name = "Connect"
-  url = "/connect/"
-  weight = 60
+  [languages.fa]
+    label = "فارسی"
+    locale = "fa"
+    direction = "rtl"
+    weight = 2
+
+    [languages.fa.params]
+      description = "ایده‌ها و نوشته‌هایی درباره کامپیوتر و فناوری."
+
+    # Only pages that exist in Persian so far; the rest arrive in later stages
+    [[languages.fa.menus.main]]
+      name = "خانه"
+      url = "/fa/"
+      weight = 10
+    [[languages.fa.menus.main]]
+      name = "وبلاگ"
+      url = "/fa/blog/"
+      weight = 20
 
 # Tailwind needs to see the classes used in templates
 [build]
