@@ -1,0 +1,14 @@
+{{ define "main" }}
+<div class="mx-auto max-w-prose px-4 py-10">
+  <h1 class="text-3xl font-bold tracking-tight">{{ .Title }}</h1>
+  {{ with .Description }}
+    <p class="mt-2 text-muted">{{ . }}</p>
+  {{ end }}
+
+  <div class="mt-8 divide-y divide-line/60">
+    {{ range .RegularPages.ByDate.Reverse }}
+      {{ partial "article-card.html" . }}
+    {{ end }}
+  </div>
+</div>
+{{ end }}
