@@ -1,0 +1,9 @@
+{{/* Link to the other-language version of this page, if one exists. */}}
+{{ range .Translations }}
+  <a href="{{ .RelPermalink }}"
+     hreflang="{{ .Language.Locale }}"
+     lang="{{ .Language.Locale }}"
+     class="inline-flex items-center rounded-md border border-line px-2.5 py-1 text-sm font-medium text-muted transition-colors hover:text-fg">
+    {{ or .Language.Label .Language.Name }}
+  </a>
+{{ end }}
