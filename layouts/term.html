@@ -1,0 +1,14 @@
+{{ define "main" }}
+<div class="mx-auto max-w-prose px-4 py-10 sm:py-14">
+  <p class="text-sm">
+    <a href="{{ .Parent.RelPermalink }}" class="text-muted hover:text-fg hover:underline">{{ .Parent.LinkTitle }}</a>
+  </p>
+  <h1 class="mt-2 text-3xl font-bold leading-tight tracking-tight rtl:leading-snug rtl:tracking-normal sm:text-4xl">{{ .Title }}</h1>
+
+  <div class="mt-8 divide-y divide-line/60">
+    {{ range .Pages.ByDate.Reverse }}
+      {{ partial "article-card.html" . }}
+    {{ end }}
+  </div>
+</div>
+{{ end }}
