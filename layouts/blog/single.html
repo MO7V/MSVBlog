@@ -1,25 +1,35 @@
 {{ define "main" }}
-<article class="mx-auto max-w-prose px-4 py-10">
-  <div class="mb-6 flex justify-end">
+<article class="mx-auto max-w-prose px-4 py-10 sm:py-14">
+  <div class="mb-6 -me-2 flex justify-end text-sm">
     {{ partial "lang-switch.html" . }}
   </div>
 
-  <header>
-    <h1 class="text-3xl font-bold tracking-tight">{{ .Title }}</h1>
-    <p class="mt-2 text-sm text-muted">
+  <header class="border-b border-line/60 pb-6">
+    <h1 class="text-3xl font-bold leading-tight tracking-tight rtl:leading-snug rtl:tracking-normal sm:text-4xl">{{ .Title }}</h1>
+    <p class="mt-3 text-sm text-muted">
       <time datetime="{{ .Date | time.Format "2006-01-02" }}">{{ .Date | time.Format ":date_long" }}</time>
     </p>
     {{ with .GetTerms "categories" }}
       <ul class="mt-3 flex flex-wrap gap-2 text-sm">
         {{ range . }}
-          <li><a href="{{ .RelPermalink }}" class="rounded-md border border-line px-2 py-0.5 text-muted hover:text-fg">{{ .LinkTitle }}</a></li>
+          <li><a href="{{ .RelPermalink }}" class="inline-block rounded-md border border-line px-2 py-0.5 text-muted hover:text-fg">{{ .LinkTitle }}</a></li>
         {{ end }}
       </ul>
     {{ end }}
   </header>
 
-  <div class="article-body mt-8">
+  <div class="article mt-8" lang="{{ .Language.Locale }}" dir="{{ or .Language.Direction `ltr` }}">
     {{ .Content }}
   </div>
+
+  {{ with .GetTerms "tags" }}
+    <ul class="mt-10 flex flex-wrap gap-x-4 gap-y-1 text-sm">
+      {{ range . }}
+        <li><a href="{{ .RelPermalink }}" class="text-muted hover:text-accent hover:underline">#{{ .LinkTitle }}</a></li>
+      {{ end }}
+    </ul>
+  {{ end }}
 </article>
+
+{{ partial "latest-posts.html" . }}
 {{ end }}

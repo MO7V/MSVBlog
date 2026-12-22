@@ -1,0 +1,18 @@
+{{/* The 10 most recent posts in this language, excluding the page being read. */}}
+{{ $current := . }}
+{{ with site.GetPage "/blog" }}
+  {{ $others := where .RegularPages "RelPermalink" "ne" $current.RelPermalink }}
+  {{ with $others.ByDate.Reverse | first 10 }}
+    <section aria-labelledby="latest-posts-heading" class="mx-auto max-w-prose border-t border-line/60 px-4 pb-14 pt-8">
+      <h2 id="latest-posts-heading" class="text-xl font-semibold tracking-tight rtl:tracking-normal">{{ i18n "latest_posts" }}</h2>
+      <ul class="mt-4 divide-y divide-line/60">
+        {{ range . }}
+          <li class="flex flex-col gap-0.5 py-3 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
+            <a href="{{ .RelPermalink }}" class="font-medium hover:text-accent hover:underline">{{ .Title }}</a>
+            <time datetime="{{ .Date | time.Format "2006-01-02" }}" class="shrink-0 text-sm text-muted">{{ .Date | time.Format ":date_medium" }}</time>
+          </li>
+        {{ end }}
+      </ul>
+    </section>
+  {{ end }}
+{{ end }}
