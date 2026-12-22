@@ -86,3 +86,8 @@ defaultContentLanguageInSubdir = false
 [security]
   [security.exec]
     allow = ['^(dart-)?sass$', '^go$', '^git$', '^node$', '^postcss$', '^tailwindcss$']
+
+    [[languages.fa.menus.main]]
+      name = "دسته‌ها"
+      url = "/fa/categories/"
+      weight = 30
