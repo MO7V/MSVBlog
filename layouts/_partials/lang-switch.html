@@ -1,9 +1,16 @@
-{{/* Link to the other-language version of this page, if one exists. */}}
-{{ range .Translations }}
-  <a href="{{ .RelPermalink }}"
-     hreflang="{{ .Language.Locale }}"
-     lang="{{ .Language.Locale }}"
-     class="inline-flex items-center rounded-md border border-line px-2.5 py-1 text-sm font-medium text-muted transition-colors hover:text-fg">
-    {{ or .Language.Label .Language.Name }}
-  </a>
+{{/* Link to this page in the other language; falls back to that language's home. */}}
+{{ $page := . }}
+{{ range site.Sites }}
+  {{ if ne .Language.Locale site.Language.Locale }}
+    {{ $lang := .Language }}
+    {{ $url := .Home.RelPermalink }}
+    {{ range $page.Translations }}
+      {{ if eq .Language.Locale $lang.Locale }}{{ $url = .RelPermalink }}{{ end }}
+    {{ end }}
+    <a href="{{ $url }}" hreflang="{{ $lang.Locale }}" lang="{{ $lang.Locale }}"
+       class="inline-flex h-9 items-center gap-1.5 rounded-md px-2 font-medium text-muted transition-colors hover:text-fg">
+      <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg>
+      <!-- {{ $lang.Label }} -->
+    </a>
+  {{ end }}
 {{ end }}
