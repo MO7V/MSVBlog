@@ -1,14 +1,18 @@
 {{ define "main" }}
-<div class="mx-auto max-w-prose px-4 py-10">
-  <h1 class="text-3xl font-bold tracking-tight">{{ .Title }}</h1>
+<div class="mx-auto max-w-prose px-4 py-10 sm:py-14">
+  <h1 class="text-3xl font-bold leading-tight tracking-tight rtl:leading-snug rtl:tracking-normal sm:text-4xl">{{ .Title }}</h1>
   {{ with .Description }}
-    <p class="mt-2 text-muted">{{ . }}</p>
+    <p class="mt-3 text-muted">{{ . }}</p>
   {{ end }}
 
-  <div class="mt-8 divide-y divide-line/60">
-    {{ range .RegularPages.ByDate.Reverse }}
-      {{ partial "article-card.html" . }}
-    {{ end }}
-  </div>
+  {{ with .RegularPages.ByDate.Reverse }}
+    <div class="mt-8 divide-y divide-line/60">
+      {{ range . }}
+        {{ partial "article-card.html" . }}
+      {{ end }}
+    </div>
+  {{ else }}
+    <p class="mt-8 text-muted">{{ i18n "no_posts" }}</p>
+  {{ end }}
 </div>
 {{ end }}
