@@ -88,6 +88,9 @@ html { scroll-padding-top: 4rem; }
     line-height: 2.05;
   }
 
+  /* Persian: any letter-spacing breaks the joined letters apart */
+  .article[dir="rtl"] :is(h2, h3, h4) { letter-spacing: 0; }
+
   /* Vertical rhythm between blocks */
   .article > * + * { margin-block-start: 1.25em; }
 
