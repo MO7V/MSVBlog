@@ -1,0 +1,9 @@
+[no_posts]
+other = "No posts yet."
+
+[latest_posts]
+other = "Latest posts"
+
+[posts_count]
+one = "{{ .Count }} post"
+other = "{{ .Count }} posts"

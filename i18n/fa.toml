@@ -1,0 +1,9 @@
+[no_posts]
+other = "هنوز نوشته‌ای منتشر نشده است."
+
+[latest_posts]
+other = "آخرین نوشته‌ها"
+
+[posts_count]
+one = "{{ .Count }} نوشته"
+other = "{{ .Count }} نوشته"
