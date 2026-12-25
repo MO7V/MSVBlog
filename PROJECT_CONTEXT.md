@@ -1,16 +1,10 @@
 # PROJECT_CONTEXT
 
+Last updated: 2026-12-24 (after stage 4). The phase plan lives in `PROJECT_PLAN.md`.
+
 ## Goal
 
 Personal blog and portfolio-style site for personal branding in computers and technology: publishing ideas, showcasing work, and letting people in the field reach out. Built from scratch on Hugo, kept simple, fully under my control.
-
-<div dir="rtl">
-
-### هدف
-
-وبلاگ شخصی و سایت نمونه‌کار برای برندینگ شخصی در حوزه کامپیوتر و فناوری: انتشار ایده‌ها، نمایش کارها و راهی برای ارتباط افراد هم‌حوزه. روی Hugo و از صفر ساخته می‌شود، ساده می‌ماند و کاملاً در کنترل خودم است.
-
-</div>
 
 ## Requirements
 
@@ -20,27 +14,10 @@ Personal blog and portfolio-style site for personal branding in computers and te
 - Page listing all published articles
 - 10 latest articles at the end of every article
 - Books section (read and currently reading)
-- Articles can be Persian, English, or both; the UI is English only; default language is English, falling back to Persian when no English version exists
+- Bilingual site: English (LTR) at the root and Persian (RTL) under `/fa/`; every article exists in both languages and the reader switches with a language button; there is no fallback between languages
 - Dark/light theme following the device or the user's choice
 - Responsive on all devices
 - Style: minimal/zen, apple.com as reference; glyphack.com also considered
-
-<div dir="rtl">
-
-### نیازمندی‌ها
-
-- صفحه‌های Home و About و Connect
-- مقاله‌ها: ساخت، ویرایش، انتشار، به‌روزرسانی و حذف
-- صفحه دسته‌بندی‌ها و طبقه‌بندی بر پایه تگ
-- صفحه‌ای که همه مقاله‌های منتشرشده را فهرست می‌کند
-- ۱۰ مقاله آخر در انتهای هر مقاله
-- بخش کتاب‌ها (خوانده‌شده و در حال خواندن)
-- مقاله‌ها می‌توانند فارسی، انگلیسی یا هر دو باشند؛ رابط کاربری فقط انگلیسی است؛ زبان پیش‌فرض انگلیسی است و اگر نسخه انگلیسی نباشد فارسی نشان داده می‌شود
-- تم تیره و روشن، بر اساس دستگاه یا انتخاب کاربر
-- واکنش‌گرا در همه دستگاه‌ها
-- سبک: مینیمال و ذن، با apple.com به‌عنوان مرجع؛ glyphack.com هم به‌عنوان مرجع بررسی شده
-
-</div>
 
 ## Architecture and tech
 
@@ -50,179 +27,116 @@ Personal blog and portfolio-style site for personal branding in computers and te
 - Tests: Playwright (`@playwright/test`) and `@axe-core/playwright`, run with `npm test`
 - Hosting: GitHub Pages (repo: MO7V/MSVBlog), no custom domain for now
 
-<div dir="rtl">
-
-### معماری و تکنولوژی
-
-- Hugo نسخه ۰.۱۶۹ (extended)، بدون هیچ قالب آماده؛ layoutها، partialها، CSS و JS همه سفارشی‌اند
-- Tailwind CSS نسخه ۴ از طریق css.TailwindCSS در Hugo و CLI نصب‌شده با npm
-- GSAP (فقط هسته، بدون پلاگین) از npm، که با js.Build خود Hugo باندل می‌شود و فقط در صفحه ۴۰۴ لود می‌شود
-- تست‌ها: Playwright (`@playwright/test`) و `@axe-core/playwright`، با دستور `npm test` اجرا می‌شوند
-- میزبانی: GitHub Pages (ریپو: MO7V/MSVBlog)، فعلاً بدون دامنه اختصاصی
-
-</div>
-
 ## Folder structure (current)
 
 - hugo.toml, package.json, playwright.config.mjs, .prettierignore
+- archetypes/blog.md
 - assets/css/main.css (Tailwind entry: design tokens, article typography)
 - assets/js/main.js (theme toggle and mobile menu, no dependencies)
-- layouts/baseof.html, layouts/home.html
-- layouts/\_partials/head.html (meta tags, favicon link, theme script, CSS pipeline), plus header and footer partials
-- layouts/\_partials/css.html (unused, see Known issues)
-- tests/ (Playwright specs: pages, layout, theme, responsive, a11y, health)
+- assets/js/404.js (GSAP animation, 404 page only)
+- content/blog/\_index.en.md and \_index.fa.md (blog list pages)
+- content/blog/\<slug\>/index.en.md and index.fa.md (one bundle per post; sample posts: hello-world, second-post)
+- content/categories/ and content/tags/ (`_index.fa.md` files that give terms their Persian titles)
+- i18n/en.toml and i18n/fa.toml (UI strings)
+- layouts/baseof.html, home.html, 404.html, taxonomy.html, term.html
+- layouts/blog/single.html and list.html
+- layouts/\_partials/: head.html, header.html, footer.html, lang-switch.html, article-card.html, latest-posts.html, icons/, and css.html (unused, see Known issues)
 - static/favicon.svg
-- archetypes, content, data, i18n (empty for now)
-- assets/js/404.js (GSAP animation, 404 page only)            ← بعد از خط main.js اضافه شود
-- layouts/baseof.html, layouts/home.html, layouts/404.html
-- tests/ (Playwright specs: pages, layout, theme, responsive, a11y, health, 404-animation)
-
-<div dir="rtl">
-
-### ساختار پوشه‌ها (فعلی)
-
-- hugo.toml و package.json و playwright.config.mjs و .prettierignore
-- assets/css/main.css (ورودی Tailwind: توکن‌های طراحی و تایپوگرافی مقاله)
-- assets/js/main.js (دکمه تم و منوی موبایل، بدون وابستگی)
-- layouts/baseof.html و layouts/home.html
-- layouts/\_partials/head.html (تگ‌های meta، لینک favicon، اسکریپت تم و پردازش CSS) به‌علاوه partialهای header و footer
-- layouts/\_partials/css.html (بلااستفاده؛ بخش مشکلات شناخته‌شده را ببین)
-- tests/ (تست‌های Playwright: pages و layout و theme و responsive و a11y و health)
-- static/favicon.svg
-- archetypes و content و data و i18n (فعلاً خالی)
-- assets/js/404.js (انیمیشن GSAP، فقط صفحه ۴۰۴)               ← بعد از خط main.js اضافه شود
-- layouts/baseof.html و layouts/home.html و layouts/404.html
-- tests/ (تست‌های Playwright: pages و layout و theme و responsive و a11y و health و 404-animation)
-
-</div>
+- tests/ (Playwright specs: pages, layout, theme, responsive, a11y, health, 404-animation, blog)
+- data/ (empty for now)
 
 ## Decisions
+
+### Build and tooling
 
 - css.TailwindCSS reads hugo_stats.json (build stats enabled in hugo.toml)
 - security.exec.allow includes tailwindcss in hugo.toml
 - hugo_stats.json, node_modules, public, resources/\_gen, test-results, playwright-report and playwright/.cache are git-ignored
 - Commits follow Conventional Commits from stage 2 onward (with an optional scope, for example `test(theme):`); pull requests are squash-merged, with branch prefixes feature/, fix/, docs/ and chore/
-- The site language is set with `locale` in hugo.toml (`languageCode` is deprecated)
-- The main menu lives in hugo.toml (Home, Blog, Categories, Books, About, Connect); the Blog link points to /blog/
-- Links to the home page use `site.Home.RelPermalink`, because `relURL "/"` ignores the /MSVBlog/ base path
+- Prettier must not format Hugo templates (`layouts/` is in .prettierignore)
+- Links to the home page use `site.Home.RelPermalink`, because `relURL "/"` ignores the /MSVBlog/ base path; menu links go through `relURL`
+
+### Languages and content (stage 4)
+
+- Languages are configured in `hugo.toml` under `[languages.en]` and `[languages.fa]` with `label`, `locale`, `direction` and `weight` (the old keys `languageCode`, `languageName` and `languageDirection` are deprecated). English is the default and lives at `/`; Persian lives under `/fa/`
+- Menus are defined per language (`[[languages.<lang>.menus.main]]`). English: Home, Blog, Categories, Books, About, Connect. Persian: Home, Blog, Categories (the other entries are added when their pages exist)
+- Every post is a page bundle with two files, `index.en.md` and `index.fa.md`; Hugo links them by their shared path, so no `translationKey` is used. Front matter: `title`, `date`, `draft`, `description`, `categories`, `tags`. Both files are required, and `tests/blog.spec.js` checks that the two language lists have the same number of posts
+- `/blog/` lists only English posts and `/fa/blog/` only Persian posts; there is no fallback between languages
+- Categories and tags are written in English in both versions of a post. Each new term gets a Persian display name from `content/categories/<term>/_index.fa.md` or `content/tags/<term>/_index.fa.md` (just a `title`); without that file Persian pages show the English name
+- Latest posts (`_partials/latest-posts.html`): up to 10 posts of the current language, newest first, excluding the post being read; the section is hidden when there are none. It is a compact list (title and date), so heading levels stay correct
+- Language switch (`_partials/lang-switch.html`): an icon-only globe link whose accessible name (`aria-label` and `title`) is the other language's label; it links to the same page in the other language, or to the other language's home when the page has no translation (for example the 404 page). It appears above every post and in the footer; text size comes from the parent
+- UI strings live in `i18n/en.toml` and `i18n/fa.toml`; each key appears once per file, so replace a file's content instead of appending to it (a duplicate table breaks the build)
+- Templates use the `single.html` and `list.html` names inside `layouts/blog/`, and top-level `taxonomy.html` and `term.html` for category and tag pages
+- Posts are created with `hugo new content blog/<slug>/index.en.md` and `index.fa.md` (archetype `archetypes/blog.md`, which starts with `draft = true`)
+
+### RTL and direction
+
+- `<html>` gets `lang` from `site.Language.Locale` and `dir` from `site.Language.Direction` (default `ltr`), so Persian pages are fully RTL
+- The article body (`.article`) also carries `lang` and `dir` from the page language, because the typography rules depend on them
+- The footer has `dir="ltr"`, so its layout is identical in both languages (language switch and copyright on the left, GitHub icon on the right)
+- Use logical CSS and Tailwind utilities (`-me-2`, `ms-*`, `border-inline-*`) instead of left/right ones
+- Persian text must never get letter-spacing (it breaks the joined letters): `.article[dir="rtl"]` headings have `letter-spacing: 0`, and headings written with utilities use `tracking-tight rtl:tracking-normal`
+
+### Design system (stage 3)
+
+- Cool-neutral palette with an indigo accent, defined as CSS variables (light and dark sets) in main.css and mapped to Tailwind utilities through `@theme inline` (bg, fg, muted, line, surface, accent, accent-fg). Use the tokens (for example `text-accent`), not raw palette colors
 - Theme: a `dark` class on the `html` element, set by an inline script in head.html before first paint; the choice is saved in localStorage (key "theme") and follows the device when nothing is saved
-- Design system (stage 3): cool-neutral palette with an indigo accent, defined as CSS variables (light and dark sets) in main.css and mapped to Tailwind utilities through `@theme inline` (bg, fg, muted, line, surface, accent, accent-fg)
 - Fonts are system fonts only (no font downloads): `font-sans` with Tahoma as the Persian-capable fallback, and `font-mono` for code
 - Article typography is plain CSS under the `.article` class (inside `@layer components`), because article HTML comes from Markdown and cannot carry utility classes; it uses logical properties only, so one set of rules serves RTL and LTR; code blocks always stay left-to-right
-- Article direction is set on the article itself (`lang` and `dir` on the `.article` element); `<html>` stays `dir="ltr"` because the UI is English
 - `<meta name="theme-color">` matches `--bg` and is kept in sync with the active theme by the inline script in head.html (a MutationObserver watches the `dark` class); if `--bg` changes, update both values in head.html and the two expected values in tests/theme.spec.js
-- Page width is a single token, `--container-site` (56rem), used as `max-w-site` by the header and footer
-- Header: site name and menu on the left, theme toggle on the far right; the footer is slim, with a GitHub icon linked from `params.github`
-- Prettier must not format Hugo templates (`layouts/` is in .prettierignore)
-- Favicon: `static/favicon.svg` (a single dot in the accent-style red used next to the site name), linked from head.html with `relURL` so it works under /MSVBlog/; without a `<link rel="icon">` the browser requests /favicon.ico automatically and gets a 404
-- Tests (stage 3.5): `playwright.config.mjs` starts `hugo server --environment production --minify --disableLiveReload --renderToMemory` on port 1313 with `--baseURL http://localhost:1313/` before the tests; one project (Chromium engine) that runs with `channel: 'msedge'`
-- The health test fails on any console error, failed or 4xx/5xx file (except the 404 page's own status) and any request to another origin; this enforces the rule "system fonts, no external requests"
-- The accessibility test runs axe with WCAG A and AA tags on the home and 404 pages in both themes, and on the open mobile menu
+- Page width is a single token, `--container-site` (56rem), used as `max-w-site` by the header and footer; article and list pages use `max-w-prose`
+- Header: site name and menu at the start, theme toggle at the end (mirrored on Persian pages); the footer is slim, with a GitHub icon linked from `params.github`
+- Favicon: `static/favicon.svg` (a single dot in the red used next to the site name), linked from head.html with `relURL` so it works under /MSVBlog/; without a `<link rel="icon">` the browser requests /favicon.ico automatically and gets a 404
+- Light-mode accent is `#4338ca` (indigo-700); dark mode uses `#818cf8` (indigo-400). Contrast in light mode is 7.51:1 on --bg and 6.94:1 on --surface; a darker dark-mode accent (indigo-500) fails AA at 4.28:1, so dark stays. Red, teal and sky were evaluated and not chosen
+
+### 404 page
+
 - The 404 artwork is a monoline SVG "404" in layouts/404.html: the two 4s and the 0 (an open ring) are strokes that GSAP draws once, and an accent-colored dot floats by itself in the ring's gap (it does not depend on the pointer)
 - A tiny inline script in 404.html adds the class `anim-404` to `<html>`, and a `<style>` inside the SVG hides the artwork only under `prefers-reduced-motion: no-preference`, so nothing flashes before the animation starts; the class is removed after 6 seconds as a safety net so the page is never blank if the bundle fails; with reduced motion or without JavaScript the finished artwork is shown at once
 - assets/js/404.js sets `data-anim-404="done"` on `<html>` when the entrance ends (immediately under reduced motion); tests wait for it instead of guessing timings
-- Light-mode accent is now `#4338ca` (indigo-700) instead of `#4f46e5`; dark mode is unchanged (`#818cf8`, indigo-400). Contrast in light mode is 7.51:1 on --bg and 6.94:1 on --surface; a darker dark-mode accent (indigo-500) fails AA at 4.28:1, so dark stays. Red, teal and sky were evaluated and not chosen
-- Tests (stage 3.99): tests/404-animation.spec.js covers default motion, the dot moving on its own, no console errors, the GSAP bundle loading only on the 404 page, reduced motion, and JavaScript disabled
 
-<div dir="rtl">
+### Tests
 
-### تصمیم‌ها
-
-- css.TailwindCSS فایل hugo_stats.json را می‌خواند (buildStats در hugo.toml فعال است)
-- در hugo.toml، مقدار security.exec.allow شامل tailwindcss است
-- فایل‌های hugo_stats.json و node_modules و public و resources/\_gen و test-results و playwright-report و playwright/.cache در git نادیده گرفته می‌شوند
-- از مرحله ۲ به بعد commitها طبق Conventional Commits نوشته می‌شوند (با scope اختیاری، مثلاً `test(theme):`)؛ pull requestها با Squash merge ادغام می‌شوند و نام شاخه‌ها با پیشوند feature/ و fix/ و docs/ و chore/ شروع می‌شود
-- زبان سایت با `locale` در hugo.toml تنظیم می‌شود (`languageCode` منسوخ شده است)
-- منوی اصلی در hugo.toml تعریف می‌شود (Home و Blog و Categories و Books و About و Connect)؛ لینک Blog به /blog/ می‌رود
-- لینک به صفحه اصلی با `site.Home.RelPermalink` ساخته می‌شود، چون `relURL "/"` زیرمسیر /MSVBlog/ را نادیده می‌گیرد
-- تم: کلاس `dark` روی عنصر `html`، که یک اسکریپت داخل head.html پیش از اولین رندر آن را تنظیم می‌کند؛ انتخاب کاربر در localStorage (با کلید "theme") ذخیره می‌شود و اگر چیزی ذخیره نشده باشد تم دستگاه اعمال می‌شود
-- سیستم طراحی (مرحله ۳): پالت خنثی سرد با رنگ تأکید ایندیگو، به‌صورت متغیر CSS (دو مجموعه روشن و تیره) در main.css، که با `@theme inline` به کلاس‌های Tailwind وصل شده است (bg و fg و muted و line و surface و accent و accent-fg)
-- فونت‌ها فقط فونت سیستمی هستند (بدون دانلود فونت): `font-sans` با Tahoma به‌عنوان جایگزین سازگار با فارسی، و `font-mono` برای کد
-- تایپوگرافی مقاله CSS معمولی زیر کلاس `.article` است (داخل `@layer components`)، چون HTML مقاله از Markdown می‌آید و نمی‌تواند کلاس ابزاری بگیرد؛ فقط از ویژگی‌های منطقی استفاده می‌کند تا یک مجموعه قاعده هم RTL و هم LTR را پوشش دهد؛ بلوک‌های کد همیشه چپ‌به‌راست می‌مانند
-- جهت مقاله روی خود مقاله تنظیم می‌شود (`lang` و `dir` روی عنصر `.article`)؛ عنصر `<html>` چون رابط انگلیسی است `dir="ltr"` می‌ماند
-- تگ `<meta name="theme-color">` با `--bg` هماهنگ است و اسکریپت داخل head.html آن را با تم فعال همگام نگه می‌دارد (یک MutationObserver کلاس `dark` را زیر نظر دارد)؛ اگر `--bg` عوض شود، هر دو مقدار در head.html و دو مقدار مورد انتظار در tests/theme.spec.js باید به‌روز شوند
-- عرض صفحه یک توکن واحد است، `--container-site` (برابر 56rem)، که هدر و فوتر با `max-w-site` از آن استفاده می‌کنند
-- هدر: اسم سایت و منو در چپ و دکمه تم در راست‌ترین نقطه؛ فوتر باریک است و آیکون GitHub از `params.github` لینک می‌گیرد
-- Prettier نباید قالب‌های Hugo را فرمت کند (پوشه `layouts/` در .prettierignore است)
-- Favicon: فایل `static/favicon.svg` (یک نقطه، شبیه نقطه قرمز کنار اسم سایت)، که با `relURL` از head.html لینک شده تا زیر مسیر /MSVBlog/ هم کار کند؛ بدون تگ `<link rel="icon">` مرورگر خودش /favicon.ico را درخواست می‌کند و ۴۰۴ می‌گیرد
-- تست‌ها (مرحله ۳.۵): فایل `playwright.config.mjs` پیش از تست‌ها دستور `hugo server --environment production --minify --disableLiveReload --renderToMemory` را روی پورت ۱۳۱۳ و با `--baseURL http://localhost:1313/` اجرا می‌کند؛ فقط یک project (موتور Chromium) تعریف شده که با `channel: 'msedge'` اجرا می‌شود
-- تست سلامت (health) با هر خطای کنسول، هر فایل ناموفق یا با کد ۴۰۰ به بالا (به‌جز وضعیت خود صفحه ۴۰۴) و هر درخواست به مبدأ دیگر شکست می‌خورد؛ این تست قاعده «فونت سیستمی و بدون درخواست بیرونی» را اجرا می‌کند
-- تست دسترس‌پذیری، axe را با برچسب‌های WCAG سطح A و AA روی صفحه اصلی و ۴۰۴ در هر دو تم، و روی منوی موبایل در حالت باز اجرا می‌کند
-- هنر صفحه ۴۰۴ یک SVG خطی و تک‌ضخامت از «۴۰۴» در layouts/404.html است: دو «۴» و «۰» (یک حلقه‌ی باز) خط‌هایی هستند که GSAP یک بار می‌کشد، و یک نقطه‌ی هم‌رنگ accent خودبه‌خود در شکاف حلقه شناور است (به ماوس وابسته نیست)
-- یک اسکریپت کوچک inline در 404.html کلاس `anim-404` را روی `<html>` می‌گذارد و یک `<style>` داخل SVG هنر را فقط وقتی `prefers-reduced-motion: no-preference` فعال است پنهان می‌کند، تا پیش از شروع انیمیشن فلشی دیده نشود؛ کلاس بعد از ۶ ثانیه به‌عنوان شبکه‌ی ایمنی برداشته می‌شود تا اگر باندل لود نشد، صفحه خالی نماند؛ با reduced-motion یا بدون JavaScript هنر کامل بلافاصله دیده می‌شود
-- فایل assets/js/404.js وقتی ورود تمام شد (و در حالت reduced-motion بلافاصله) صفت `data-anim-404="done"` را روی `<html>` می‌گذارد؛ تست‌ها به‌جای حدس زدن زمان‌بندی، منتظر همین می‌مانند
-- رنگ accent در تم روشن حالا `#4338ca` (indigo-700) است، به‌جای `#4f46e5`؛ تم تیره بدون تغییر است (`#818cf8` یعنی indigo-400). کنتراست تم روشن ۷٫۵۱ به ۱ روی --bg و ۶٫۹۴ به ۱ روی --surface است؛ accent تیره‌تر در تم تیره (indigo-500) با ۴٫۲۸ به ۱ سطح AA را رد می‌کند، پس تم تیره همان می‌ماند. قرمز و سبزآبی و آبی بررسی شدند و انتخاب نشدند
-- تست‌ها (مرحله ۳.۹۹): فایل tests/404-animation.spec.js حالت عادی، حرکت خودکار نقطه، نبودن خطای کنسول، لود شدن باندل GSAP فقط در صفحه ۴۰۴، حالت reduced-motion و حالت بدون JavaScript را پوشش می‌دهد
-
-</div>
+- `playwright.config.mjs` starts `hugo server --environment production --minify --disableLiveReload --renderToMemory` on port 1313 with `--baseURL http://localhost:1313/` before the tests; one project (Chromium engine) that runs with `channel: 'msedge'`
+- The health test fails on any console error, failed or 4xx/5xx file (except the 404 page's own status) and any request to another origin; this enforces the rule "system fonts, no external requests"
+- The accessibility test runs axe with WCAG A and AA tags on the home and 404 pages in both themes, and on the open mobile menu
+- tests/404-animation.spec.js covers default motion, the dot moving on its own, no console errors, the GSAP bundle loading only on the 404 page, reduced motion, and JavaScript disabled
+- tests/blog.spec.js (stage 4) covers: `lang` and `dir` on English and Persian pages, the language switch going to the same post in the other language, no letter-spacing on Persian headings, the footer language switch and its identical layout in both languages, the English and Persian blog lists, post parity between languages, latest posts (excludes the current post, at most 10), category and tag pages, and no horizontal scroll at 375px. Paths in this spec have no leading slash, so they work with the base path
 
 ## Stage status
 
 - Stage 1 (Git + Tailwind): done
 - Stage 2 (header, footer, 404): done (merged into main through a pull request; tested manually)
 - Stage 3 (design system): done (merged through a pull request; checked manually in both themes and both directions on a temporary sample page that was then removed)
-- Stage 3.5 (automated tests, separate branch feature/automated-checks): done (Playwright tests for pages, header and footer, theme, responsive layout, accessibility and page health; all pass locally; merged through a squash-merged pull request)
+- Stage 3.5 (automated tests, branch feature/automated-checks): done (Playwright tests for pages, header and footer, theme, responsive layout, accessibility and page health; merged through a squash-merged pull request)
 - Stage 3.99 (GSAP and an animated 404 page): done (Playwright tests added; squash-merged through a pull request)
-
-<div dir="rtl">
-
-### وضعیت مرحله‌ها
-
-- مرحله ۱ (Git و Tailwind): انجام شده
-- مرحله ۲ (header و footer و 404): انجام شده (با pull request در main ادغام شد؛ دستی تست شده)
-- مرحله ۳ (سیستم طراحی): انجام شده (با pull request ادغام شد؛ در هر دو تم و هر دو جهت روی یک صفحه نمونه موقت دستی بررسی شد و سپس آن صفحه حذف شد)
-- مرحله ۳.۵ (تست خودکار، در شاخه جداگانه feature/automated-checks): انجام شده (تست‌های Playwright برای صفحه‌ها، هدر و فوتر، تم، چیدمان واکنش‌گرا، دسترس‌پذیری و سلامت صفحه؛ همه در سیستم خودم پاس می‌شوند؛
-- مرحله ۳.۹۹ (نصب GSAP و انیمیشن صفحه ۴۰۴): انجام شده (تست Playwright اضافه شد؛ با pull request و Squash merge ادغام شد)
-</div>
+- Stage 4 (content model, bilingual posts and blog): implemented on branch feature/blog-content-model; waiting for the final test run, push, pull request and squash merge
 
 ## Known issues
 
-- WARN: no layout for kind "taxonomy" (resolved when category/tag pages are built)
-- Menu links Blog, Categories, Books, About and Connect return 404 until those pages are built
+- Menu links Books, About and Connect return 404 on the English site until those pages are built (the Persian menu does not list them yet)
 - layouts/\_partials/css.html is no longer called by any template (CSS is processed in head.html); remove it in a cleanup commit
 - Playwright runs with `channel: 'msedge'` because the Chromium download did not work locally; for CI (GitHub Actions) either install Chromium there or remove the `channel` line
-- Tests run against `http://localhost:1313/`, not the GitHub Pages sub-path (/MSVBlog/); the sub-path must be checked separately at deployment time
-- Axe scans (WCAG A and AA, including text contrast) pass in both themes, but axe finds only part of all accessibility problems; a manual keyboard and screen-reader review is still needed in the final quality check
-- HTML validation and a "build without warnings" check are not automated yet
+- Tests run against `http://localhost:1313/`, not the GitHub Pages sub-path (/MSVBlog/); the sub-path must be checked separately at deployment time, including the menu and footer links
+- Axe scans (WCAG A and AA, including text contrast) cover only the home and 404 pages; extend them to the blog list, a post, the category and tag pages, and the Persian pages. Axe finds only part of all accessibility problems, so a manual keyboard and screen-reader review is still needed in the final quality check
+- HTML validation and a "build without warnings" check are not automated yet (the taxonomy warning is gone now that taxonomy.html and term.html exist)
+- Menu and button `aria-label`s (for example "Open menu", "Toggle dark mode") and the "Skip to content" link are still English on Persian pages
+- How `:date_long` renders on Persian pages has not been verified
+- The logo dot in the header uses `text-rose-600` while the accent token is indigo; decide whether to unify them
+- The theme toggle is a two-state button; the original plan asked for System, Light and Dark with a saved choice, so confirm that the current behavior is what is wanted
+- The sample posts `hello-world` and `second-post` must be removed before publishing
+- A new category or tag without its `_index.fa.md` shows an English name on Persian pages
 - Stray package.json/node_modules exist one folder above MyBlog and can be deleted
 - The `hugo` command does not delete old files from `public/`; delete `public/` (or build with `--cleanDestinationDir`) when a removed page still shows up
 - GSAP and Tailwind come from node_modules, so any CI or deployment build must run `npm ci` before `hugo`
 - The 404 page contains an inline script and a `<style>` inside the SVG; check them when HTML validation is automated
 
-<div dir="rtl">
-
-### مشکلات شناخته‌شده
-
-- هشدار نبودن layout برای نوع taxonomy (با ساخت صفحه‌های دسته‌بندی و تگ برطرف می‌شود)
-- لینک‌های منوی Blog و Categories و Books و About و Connect تا ساخته شدن آن صفحه‌ها ۴۰۴ می‌دهند
-- فایل layouts/\_partials/css.html دیگر توسط هیچ template صدا زده نمی‌شود (CSS در head.html پردازش می‌شود)؛ در یک commit پاک‌سازی حذف شود
-- Playwright با `channel: 'msedge'` اجرا می‌شود چون دانلود Chromium در سیستم من کار نکرد؛ برای CI (در GitHub Actions) یا باید Chromium نصب شود یا خط `channel` حذف شود
-- تست‌ها روی `http://localhost:1313/` اجرا می‌شوند، نه روی زیرمسیر GitHub Pages (/MSVBlog/)؛ زیرمسیر باید هنگام استقرار جداگانه بررسی شود
-- اسکن‌های axe (سطح A و AA شامل کنتراست متن) در هر دو تم پاس می‌شوند، ولی axe فقط بخشی از مشکلات دسترس‌پذیری را پیدا می‌کند؛ در کنترل کیفیت نهایی هنوز مرور دستی با کیبورد و screen reader لازم است
-- اعتبارسنجی HTML و بررسی «بیلد بدون هشدار» هنوز خودکار نشده‌اند
-- یک package.json و node_modules اضافه یک پوشه بالاتر از MyBlog مانده که می‌شود پاکش کرد
-- دستور `hugo` فایل‌های قدیمی را از `public/` پاک نمی‌کند؛ وقتی صفحه‌ای که حذف شده هنوز دیده می‌شود، پوشه `public/` را پاک کنید (یا با `--cleanDestinationDir` بیلد بگیرید)
-- GSAP و Tailwind از node_modules می‌آیند، پس هر بیلد CI یا استقرار باید پیش از `hugo` دستور `npm ci` را اجرا کند
-- صفحه ۴۰۴ یک اسکریپت inline و یک `<style>` داخل SVG دارد؛ وقتی اعتبارسنجی HTML خودکار شد، این‌ها را بررسی کنید
-
-</div>
-
 ## Remaining work
 
-- Stage 3.99 (after approval): install GSAP (core only, bundled with Hugo's `js.Build`, loaded only on the 404 page), animate the digits of the "404" heading in a minimal way, skip the animation when `prefers-reduced-motion` is set, and add one small Playwright test
-- Left over from the original stage 3.5 plan: HTML validation; a build check with no errors or warnings (possible once the taxonomy templates exist); a GitHub Actions workflow that runs the tests on every pull request (planned for the deployment stage, together with the sub-path check)
+- Finish stage 4: run the tests, push, open the pull request, squash merge
+- Stage 5 (Home): home page in both languages with a short intro and recent posts; localize the remaining English UI strings with `i18n`; the "current book" block waits for the Books data from stage 6
+- Stage 6 (About, Connect, Books): the remaining pages in both languages, added to the Persian menu
+- Stage 7 (SEO and performance): metadata, Open Graph, `hreflang`, sitemap, RSS (en and fa), image optimization, "Updated" date from Git
+- Stage 8 (test, deploy and delivery): GitHub Actions workflow that runs `npm ci`, builds with full Git history (`fetch-depth: 0`) and deploys to Pages, and runs the tests on every pull request; sub-path check; HTML validation; build check with no warnings; Lighthouse; CSP with `<meta>`; remove the sample posts; README
 - Cleanup: remove the unused layouts/\_partials/css.html
-- Pages and layouts for the remaining requirements (articles, categories, books, About, Connect), as approved stage by stage
-; the workflow must run `npm ci` before building
-
-<div dir="rtl">
-
-### کارهای باقی‌مانده
-
-- مرحله ۳.۹۹ (پس از تأیید): نصب GSAP (فقط هسته، با `js.Build` خود Hugo باندل می‌شود و فقط در صفحه ۴۰۴ لود می‌شود)، انیمیشن مینیمال ارقام عنوان «۴۰۴»، نادیده گرفتن انیمیشن در صورت فعال بودن `prefers-reduced-motion`، و یک تست کوچک Playwright
-- باقی‌مانده از طرح اولیه مرحله ۳.۵: اعتبارسنجی HTML؛ بررسی بیلد بدون خطا و هشدار (پس از ساخته شدن قالب‌های taxonomy ممکن می‌شود)؛ و workflow در GitHub Actions که تست‌ها را روی هر pull request اجرا کند (برای مرحله استقرار برنامه‌ریزی شده، همراه با بررسی زیرمسیر)
-- پاک‌سازی: حذف فایل بلااستفاده layouts/\_partials/css.html
-- صفحه‌ها و layoutهای نیازمندی‌های باقی‌مانده (مقاله‌ها، دسته‌بندی‌ها، کتاب‌ها، About و Connect)، دمرحله‌به‌مرحل
-؛ این workflow باید پیش از بیلد `npm ci` را اجرا کند
-
-</div>
+ 
