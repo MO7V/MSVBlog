@@ -1,6 +1,6 @@
 # PROJECT_CONTEXT
 
-Last updated: 2026-12-24 (after stage 4). The phase plan lives in `PROJECT_PLAN.md`.
+Last updated: 2026-12-25 (after stage 4). The phase plan lives in `PROJECT_PLAN.md`.
 
 ## Goal
 
@@ -52,7 +52,7 @@ Personal blog and portfolio-style site for personal branding in computers and te
 - css.TailwindCSS reads hugo_stats.json (build stats enabled in hugo.toml)
 - security.exec.allow includes tailwindcss in hugo.toml
 - hugo_stats.json, node_modules, public, resources/\_gen, test-results, playwright-report and playwright/.cache are git-ignored
-- Commits follow Conventional Commits from stage 2 onward (with an optional scope, for example `test(theme):`); pull requests are squash-merged, with branch prefixes feature/, fix/, docs/ and chore/
+- Commits follow Conventional Commits from stage 2 onward (with an optional scope, for example `test(theme):`); pull requests are squash-merged by default, except stage 4, which was merged with "Rebase and merge" to keep its commits; branch prefixes are feature/, fix/, docs/ and chore/
 - Prettier must not format Hugo templates (`layouts/` is in .prettierignore)
 - Links to the home page use `site.Home.RelPermalink`, because `relURL "/"` ignores the /MSVBlog/ base path; menu links go through `relURL`
 
@@ -110,7 +110,7 @@ Personal blog and portfolio-style site for personal branding in computers and te
 - Stage 3 (design system): done (merged through a pull request; checked manually in both themes and both directions on a temporary sample page that was then removed)
 - Stage 3.5 (automated tests, branch feature/automated-checks): done (Playwright tests for pages, header and footer, theme, responsive layout, accessibility and page health; merged through a squash-merged pull request)
 - Stage 3.99 (GSAP and an animated 404 page): done (Playwright tests added; squash-merged through a pull request)
-- Stage 4 (content model, bilingual posts and blog): implemented on branch feature/blog-content-model; waiting for the final test run, push, pull request and squash merge
+- Stage 4 (content model, bilingual posts and blog): done (Playwright tests in tests/blog.spec.js; merged through a pull request with its commits kept)
 
 ## Known issues
 
@@ -133,7 +133,6 @@ Personal blog and portfolio-style site for personal branding in computers and te
 
 ## Remaining work
 
-- Finish stage 4: run the tests, push, open the pull request, squash merge
 - Stage 5 (Home): home page in both languages with a short intro and recent posts; localize the remaining English UI strings with `i18n`; the "current book" block waits for the Books data from stage 6
 - Stage 6 (About, Connect, Books): the remaining pages in both languages, added to the Persian menu
 - Stage 7 (SEO and performance): metadata, Open Graph, `hreflang`, sitemap, RSS (en and fa), image optimization, "Updated" date from Git
