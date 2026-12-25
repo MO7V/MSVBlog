@@ -1,10 +1,10 @@
 # Project Plan
 
-Last updated: 2026-12-24, after phase 4.
+Last updated: 2026-12-25, after phase 4.
 
 ## Status Summary
 
-Phases 1 to 4 are done (phase 4 is waiting only for the final test run and the merge of `feature/blog-content-model`). Phases 5 to 8 are next. The section "Changes From the Original Plan" lists every change and why.
+Phases 1 to 4 are done. Phases 5 to 8 are next. The section "Changes From the Original Plan" lists every change and why.
 
 ---
 
@@ -105,7 +105,7 @@ Each phase: explanation, approval, implementation, testing, report, update of `P
 | 1 | **Setup** | Connect to the repo, install Tailwind, `PROJECT_CONTEXT.md` (the Pages deploy workflow moved to phase 8) | Done |
 | 2 | **Skeleton** | `baseof`, header with mobile menu, footer, 404 | Done |
 | 3 | **Design and Theme** | Design tokens, palette, system fonts, spacing, dark/light toggle, Playwright setup, animated 404 | Done |
-| 4 | **Content, Bilingualism and Blog** | Bilingual post bundles, archetype, per-language menus and i18n strings, `lang`/`dir`, language switch (post and footer), blog list, post page, tags, categories and terms, 10 recent posts, Playwright tests | Done, pending final test run and merge |
+| 4 | **Content, Bilingualism and Blog** | Bilingual post bundles, archetype, per-language menus and i18n strings, `lang`/`dir`, language switch (post and footer), blog list, post page, tags, categories and terms, 10 recent posts, Playwright tests | Done |
 | 5 | **Home** | Home page in both languages: short intro and recent posts; localize the remaining English UI strings (`aria-label`s, skip link) with `i18n`; the "current book" block waits for the Books data from phase 6 | Next |
 | 6 | **About, Connect, Books** | The remaining three pages in both languages, added to the Persian menu | Planned |
 | 7 | **SEO and Performance** | Metadata, Open Graph, `hreflang`, sitemap, RSS (en and fa), image optimization, "Updated" date from Git | Planned |
