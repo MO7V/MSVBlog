@@ -64,3 +64,17 @@ test.describe('Footer', () => {
     await expect(link.locator('svg')).toBeVisible();
   });
 });
+test.describe('Page width on desktop', () => {
+  test.use({ viewport: { width: 1440, height: 900 } });
+
+  test('header and footer use the site width', async ({ page }) => {
+    await page.goto('/');
+    await expect(page.locator('header > div')).toHaveCSS('max-width', '1088px');
+    await expect(page.locator('footer > div')).toHaveCSS('max-width', '1088px');
+  });
+
+  test('a post uses the content width', async ({ page }) => {
+    await page.goto('blog/hello-world/');
+    await expect(page.locator('main > article')).toHaveCSS('max-width', '768px');//for 46rem 736px and for 48rem 768px
+  });
+});
