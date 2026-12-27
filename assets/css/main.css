@@ -41,7 +41,7 @@
   --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
 
   --container-site: 68rem;    /* header and footer standard is 48rem you can change if you want */
-  --container-content: 48rem; /* posts and list pages */
+  --container-content: 48rem; /* posts and list pages this can be 46rem */
 }
 
 html { scroll-padding-top: 4rem; }
