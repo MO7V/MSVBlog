@@ -1,6 +1,7 @@
 # PROJECT_CONTEXT
+Last updated: 2026-12-27 (after the wider layout change). The
+phase plan lives in `PROJECT_PLAN.md`.
 
-Last updated: 2026-12-25 (after stage 4). The phase plan lives in `PROJECT_PLAN.md`.
 
 ## Goal
 
@@ -84,7 +85,7 @@ Personal blog and portfolio-style site for personal branding in computers and te
 - Fonts are system fonts only (no font downloads): `font-sans` with Tahoma as the Persian-capable fallback, and `font-mono` for code
 - Article typography is plain CSS under the `.article` class (inside `@layer components`), because article HTML comes from Markdown and cannot carry utility classes; it uses logical properties only, so one set of rules serves RTL and LTR; code blocks always stay left-to-right
 - `<meta name="theme-color">` matches `--bg` and is kept in sync with the active theme by the inline script in head.html (a MutationObserver watches the `dark` class); if `--bg` changes, update both values in head.html and the two expected values in tests/theme.spec.js
-- Page width is a single token, `--container-site` (56rem), used as `max-w-site` by the header and footer; article and list pages use `max-w-prose`
+- Page width uses two tokens in main.css: `--container-site` (68rem, `max-w-site`) for the header and footer, and `--container-content` (46rem, `max-w-content`) for posts and list pages. To align all edges, set `--container-site` to the content width and update tests/layout.spec.js. Article text is 1.125rem from 46rem screens up
 - Header: site name and menu at the start, theme toggle at the end (mirrored on Persian pages); the footer is slim, with a GitHub icon linked from `params.github`
 - Favicon: `static/favicon.svg` (a single dot in the red used next to the site name), linked from head.html with `relURL` so it works under /MSVBlog/; without a `<link rel="icon">` the browser requests /favicon.ico automatically and gets a 404
 - Light-mode accent is `#4338ca` (indigo-700); dark mode uses `#818cf8` (indigo-400). Contrast in light mode is 7.51:1 on --bg and 6.94:1 on --surface; a darker dark-mode accent (indigo-500) fails AA at 4.28:1, so dark stays. Red, teal and sky were evaluated and not chosen
@@ -138,4 +139,3 @@ Personal blog and portfolio-style site for personal branding in computers and te
 - Stage 7 (SEO and performance): metadata, Open Graph, `hreflang`, sitemap, RSS (en and fa), image optimization, "Updated" date from Git
 - Stage 8 (test, deploy and delivery): GitHub Actions workflow that runs `npm ci`, builds with full Git history (`fetch-depth: 0`) and deploys to Pages, and runs the tests on every pull request; sub-path check; HTML validation; build check with no warnings; Lighthouse; CSP with `<meta>`; remove the sample posts; README
 - Cleanup: remove the unused layouts/\_partials/css.html
- 
