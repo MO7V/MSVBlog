@@ -40,7 +40,8 @@
   --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Tahoma, Arial, sans-serif;
   --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
 
-  --container-site: 56rem; /* one place to control the page width (use 42rem for narrower) */
+  --container-site: 68rem;    /* header and footer standard is 48rem you can change if you want */
+  --container-content: 48rem; /* posts and list pages this can be 46rem */
 }
 
 html { scroll-padding-top: 4rem; }
@@ -83,6 +84,9 @@ html { scroll-padding-top: 4rem; }
     text-align: start;
     overflow-wrap: break-word;
   }
+@media (min-width: 40rem) {
+    .article { font-size: 1.125rem; }
+  }
   .article:lang(fa),
   .article[dir="rtl"] {
     line-height: 2.05;
@@ -103,7 +107,7 @@ html { scroll-padding-top: 4rem; }
   }
   .article h2 { font-size: 1.5rem; }
   .article h3 { font-size: 1.25rem; }
-  .article h4 { font-size: 1.0625rem; }
+  .article h4 { font-size: 1em; }
 
   /* Links */
   .article a {
